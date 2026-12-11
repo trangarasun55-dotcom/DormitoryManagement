@@ -1,0 +1,1448 @@
+{
+  "reviewedAt": "2026-12-11",
+  "complete": true,
+  "passed": true,
+  "total": 54,
+  "summary": {
+    "rooms": 54,
+    "verified": 54,
+    "pending": 0,
+    "uniqueRoomHashes": 54
+  },
+  "method": "Keep 30 distinct count-matching scenes. Reassign 8 previously mislabelled scenes one-to-one to rooms with the matching visible number of beds. Add 16 individually generated, visually counted photo scenes for the remaining rooms. The original two-bed bunk scene with a sofa is not retained; a new scene with exactly two single beds avoids ambiguity. Never reuse one scene for two room codes.",
+  "pendingRoomCodes": [],
+  "rooms": [
+    {
+      "roomCode": "A101",
+      "file": "rooms/a101.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "0c9e79cd99caee4f7826e49184f5942b94974cfd4508db07be750f860c6415e5",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A101"
+      },
+      "visualProof": "Two bunk units, upper and lower mattresses visible on each side.",
+      "sourceDimensions": [
+        337,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A102",
+      "file": "rooms/a102.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "05e7b07185d4b0993788d26079c630ba56df387cde3904fa801f691b5b57595f",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 0,
+      "bunkUnitCount": 3,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A102"
+      },
+      "visualProof": "Three bunk units along left wall, six visible sleeping surfaces.",
+      "sourceDimensions": [
+        338,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A103",
+      "file": "rooms/a103.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "7369ba9b7e6e49e874a83c8b3dbc87f69412032958989c659ed73b677ecb936a",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A103"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        337,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A104",
+      "file": "rooms/a104.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "118f22bcbc6dab12249236d04729fe0b0610325c3d6549f09639250f6dab454f",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A104"
+      },
+      "visualProof": "Two bunk units aligned along left wall, four mattresses identifiable.",
+      "sourceDimensions": [
+        337,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A105",
+      "file": "rooms/a105.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "e7a23dc0556a033aa58601d8d806b3fcbb08b603952257a135818f2df565cd9b",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 0,
+      "bunkUnitCount": 3,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "reassigned-generated-photo",
+        "originalRoomCode": "B301"
+      },
+      "visualProof": "6 sleeping surfaces visibly identified. Original photo reassigned once to match capacity. Three bunk units along right wall with six mattresses, not four.",
+      "sourceDimensions": [
+        508,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A106",
+      "file": "rooms/a106.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "c3852cbb2971dcce095a14c7db62fed7bfe4bbf23b34e191c7cb70dbd0432a33",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A106"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        337,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A201",
+      "file": "rooms/a201.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "83d5000f820ec22525c0980ec933f311a43b93381dcf155701a9d4214fc80eff",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A201"
+      },
+      "visualProof": "Two bunk units with four sleeping surfaces visible.",
+      "sourceDimensions": [
+        337,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A202",
+      "file": "rooms/a202.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "c6d06d4de5b8e5838dc3a85be4b087dc5a9e28089b3d745d592be0ddd6d79dc1",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 0,
+      "bunkUnitCount": 3,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "reassigned-generated-photo",
+        "originalRoomCode": "C101"
+      },
+      "visualProof": "6 sleeping surfaces visibly identified. Original photo reassigned once to match capacity. Three bunk units along right wall, six sleeping surfaces, not four.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A203",
+      "file": "rooms/a203.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "716dabcda8c4b7812165b772bacb6056066ec63e103da96181c489cad54c9d0e",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A203"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        337,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A204",
+      "file": "rooms/a204.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "95b03b1d337d571786dfff7d41524e9202e4641274d40071901bcfcf4e1654a7",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "reassigned-generated-photo",
+        "originalRoomCode": "A302"
+      },
+      "visualProof": "4 sleeping surfaces visibly identified. Original photo reassigned once to match capacity. Two bunk units, four visible sleeping surfaces, not six.",
+      "sourceDimensions": [
+        338,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A205",
+      "file": "rooms/a205.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "da5df19dd2ff78fe9f44ee6e033b8d954af9148ed6ef1e1a0157c1f36240d67f",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 0,
+      "bunkUnitCount": 3,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "reassigned-generated-photo",
+        "originalRoomCode": "C304"
+      },
+      "visualProof": "6 sleeping surfaces visibly identified. Original photo reassigned once to match capacity. Three bunk units: one rear-left and two right, six surfaces, not four.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A206",
+      "file": "rooms/a206.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "d4e49d187d6425e62ddc2d6ef3b937062cea05f24f9b539f7f0a4ecce48df49f",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A206"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        337,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A301",
+      "file": "rooms/a301.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "c660f48f96f33ac6226ed8e4cb70c633614e8bfed519ff66e59fb2e79c27b3b0",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A301"
+      },
+      "visualProof": "Two bunk units with four visible mattresses.",
+      "sourceDimensions": [
+        337,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A302",
+      "file": "rooms/a302.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "c308ecae2be425dd1ccffbfe0463efad83684ee58950b1d10188f50b73e96602",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 6,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "six-sheet1.png",
+        "panel": 1,
+        "panelLayout": "3x2",
+        "cropBox": [
+          5,
+          5,
+          336,
+          507
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 6 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        331,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A303",
+      "file": "rooms/a303.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "e4db06fe95f120c9c8805c7e8d55d3005ce78ec5c1ebd3e59138d7f4ab7b35d3",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A303"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        337,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A304",
+      "file": "rooms/a304.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "75006d803e122a2d5a45522cdb986e125e826c2c28a1084dc0e054040973af69",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A304"
+      },
+      "visualProof": "Two bunk units, including partially cropped left unit with both mattresses visible.",
+      "sourceDimensions": [
+        337,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A305",
+      "file": "rooms/a305.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "1ed21991f9cb1a68f1ef827bee29c3acc29565cf2d6cd053da1ac967370a3c02",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 0,
+      "bunkUnitCount": 3,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A305"
+      },
+      "visualProof": "Three bunk units in U layout, six mattresses identifiable.",
+      "sourceDimensions": [
+        338,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "A306",
+      "file": "rooms/a306.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "b0ba1462d2a3c1b9f15a577ffeff12d417aef0b7ee40a7f96ed7903ba25073b9",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "A306"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        337,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B101",
+      "file": "rooms/b101.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "f404bfbd119071fe8707a17405fdfda6d088065e4e3254a7d9bd8cbb12696c63",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "reassigned-generated-photo",
+        "originalRoomCode": "B102"
+      },
+      "visualProof": "4 sleeping surfaces visibly identified. Original photo reassigned once to match capacity. Two bunk units with four visible sleeping surfaces, not six.",
+      "sourceDimensions": [
+        338,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B102",
+      "file": "rooms/b102.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "d790801f6935ca2175bf2c658f7a2004d833a81ce6dfe2abdf157f3b2490c7e6",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 6,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "six-sheet1.png",
+        "panel": 2,
+        "panelLayout": "3x2",
+        "cropBox": [
+          346,
+          5,
+          678,
+          507
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 6 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        332,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B103",
+      "file": "rooms/b103.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "0e49638b19c401cccd634baa636778d6295ee6ab0ea74f18b7df3cc3c37319c7",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "two-sheet.png",
+        "panel": 4,
+        "panelLayout": "2x2",
+        "cropBox": [
+          517,
+          517,
+          1019,
+          1019
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 2 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        502,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B104",
+      "file": "rooms/b104.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "19c5d49e24f97c72ea27747bcbe1322c1ea8993fc169becfab8af19c16dc4b01",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "reassigned-generated-photo",
+        "originalRoomCode": "B103"
+      },
+      "visualProof": "4 sleeping surfaces visibly identified. Original photo reassigned once to match capacity. Two bunk units with four visible sleeping surfaces, not two.",
+      "sourceDimensions": [
+        337,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B105",
+      "file": "rooms/b105.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "063f73eaa3f202db0d0b6b83aaa56e026466dd993bd4381da79337aebe1c3c6f",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 6,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "six-sheet1.png",
+        "panel": 3,
+        "panelLayout": "3x2",
+        "cropBox": [
+          688,
+          5,
+          1019,
+          507
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 6 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        331,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B106",
+      "file": "rooms/b106.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "86d9191721512c9aaade17dbd06997551fb95bd6cddc1d23ffbdb60af8b986e7",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "two-sheet.png",
+        "panel": 1,
+        "panelLayout": "2x2",
+        "cropBox": [
+          5,
+          5,
+          507,
+          507
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 2 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        502,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B201",
+      "file": "rooms/b201.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "e4ae28a059b9acaf46ddfd073f6443770e8fb19aefbe46b924ea4667c42d14fa",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "B201"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        337,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B202",
+      "file": "rooms/b202.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "58004e1866df1118c3a0d2fadfadbd98fb12a7583c127e13da812d1ced32afac",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 6,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "six-sheet1.png",
+        "panel": 4,
+        "panelLayout": "3x2",
+        "cropBox": [
+          5,
+          517,
+          336,
+          1019
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 6 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        331,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B203",
+      "file": "rooms/b203.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "fd1874544fc3b0e3361e9a0ab47a5ea787e721e3cc270c5d88c8f2054974b2bb",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "two-sheet.png",
+        "panel": 2,
+        "panelLayout": "2x2",
+        "cropBox": [
+          517,
+          5,
+          1019,
+          507
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 2 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        502,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B204",
+      "file": "rooms/b204.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "aedac7b65cf8d8c5665bf4e211509d4579345e587ecb6efe33d3e03fb91b0565",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "B204"
+      },
+      "visualProof": "Two bunk units with four visible mattresses.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B205",
+      "file": "rooms/b205.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "973bd72effe72d34bd810164d482de9063e0126eed3f788eb797c4bce7733ae4",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 0,
+      "bunkUnitCount": 3,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "B205"
+      },
+      "visualProof": "Three bunk units, two left and one rear, six visible mattresses.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B206",
+      "file": "rooms/b206.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "57debe6421bb8c61e0c25051cc9edbfff176e8e5dbc88d0880c1182846c9b39f",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "B206"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B301",
+      "file": "rooms/b301.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "7e126d3a45d147bc63d12da7cdd5780fca6243bc23c760c2c89fb790da76825d",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "reassigned-generated-photo",
+        "originalRoomCode": "B106"
+      },
+      "visualProof": "4 sleeping surfaces visibly identified. Original photo reassigned once to match capacity. Two bunk units with four visible sleeping surfaces, not two.",
+      "sourceDimensions": [
+        337,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B302",
+      "file": "rooms/b302.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "ba301f404451107dc7a5fdcfbf850bdc4a1466a39a503a9e2efbc1ca79172236",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 6,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "six-sheet1.png",
+        "panel": 5,
+        "panelLayout": "3x2",
+        "cropBox": [
+          346,
+          517,
+          678,
+          1019
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 6 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        332,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B303",
+      "file": "rooms/b303.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "09cd5068ada84b30656e7b2505b4ea9657132d5f873e75d86ee263254b1b2ec3",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "B303"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        508,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B304",
+      "file": "rooms/b304.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "b8e292ad8d7032a9a4b16ffee275b02176d734def0cab623e99e88a442eb86dc",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "reassigned-generated-photo",
+        "originalRoomCode": "B203"
+      },
+      "visualProof": "4 sleeping surfaces visibly identified. Original photo reassigned once to match capacity. Two bunk units with four visible sleeping surfaces, not two.",
+      "sourceDimensions": [
+        337,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B305",
+      "file": "rooms/b305.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "1c670790cc93f2c950516078652eb3b35da63a205554709618c873d178dcab3a",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 6,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "six-sheet1.png",
+        "panel": 6,
+        "panelLayout": "3x2",
+        "cropBox": [
+          688,
+          517,
+          1019,
+          1019
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 6 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        331,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "B306",
+      "file": "rooms/b306.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "1df4a6149ac464e554046e6b0536934a9dfbb585c28e14595fb6eec2db886efc",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "B306"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C101",
+      "file": "rooms/c101.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "eaf5727542f76c398b22143610ff5a719c29a79ad7bdb065fcad809b33e664c6",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 4,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "four-sheet.png",
+        "panel": 1,
+        "panelLayout": "2x2",
+        "cropBox": [
+          5,
+          5,
+          507,
+          507
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 4 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        502,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C102",
+      "file": "rooms/c102.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "bd2f2205f5a5114d80bdbfb2a42c5459215473b8f0d17fb90d4b3ec9f2179d7a",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 0,
+      "bunkUnitCount": 3,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "C102"
+      },
+      "visualProof": "Three bunk units along left wall, six visible sleeping surfaces.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C103",
+      "file": "rooms/c103.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "0538af7457a06b9608fcaa8c55945169836c99a4321874cf1198137929319da0",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "C103"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C104",
+      "file": "rooms/c104.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "7e0f2a6c66b7e1c1c5863f0bf74f0473d7e7719b32a53f37103fc25124f08ae4",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "C104"
+      },
+      "visualProof": "Two bunk units with four visible mattresses.",
+      "sourceDimensions": [
+        508,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C105",
+      "file": "rooms/c105.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "c7cfd299ba8ec6fdf1ef1c7a3daf977102e4534f7f2a9d43406df6385bd53d5e",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 6,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "six-sheet2.png",
+        "panel": 1,
+        "panelLayout": "3x2",
+        "cropBox": [
+          5,
+          5,
+          336,
+          507
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 6 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        331,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C106",
+      "file": "rooms/c106.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "2774f6d510cc00817b2564c63f8fae9e24ee88ec6991cb55b6fb784f9eb7cc61",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "C106"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        508,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C201",
+      "file": "rooms/c201.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "95e635724b8238c2d9a1b2aebc9b759830d81ad6f08326b70b34d4148e657840",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "C201"
+      },
+      "visualProof": "Two bunk units with four visible mattresses.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C202",
+      "file": "rooms/c202.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "00ad9d4ffeee8155d54f86e57b0d772b4ab41e2cf1e9515f443145429c1d9b1d",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 6,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "six-sheet2.png",
+        "panel": 2,
+        "panelLayout": "3x2",
+        "cropBox": [
+          346,
+          5,
+          678,
+          507
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 6 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        332,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C203",
+      "file": "rooms/c203.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "0d51d8239fb8dcb1aec32534eadbf6b972468f11444bdb6f8f13f18203b34b6d",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "C203"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C204",
+      "file": "rooms/c204.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "e2b13796ad1e1c506d648ee98913a2b3e078ef2d22605a30f2c348073ca28b45",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "C204"
+      },
+      "visualProof": "Two bunk units with four visible mattresses.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C205",
+      "file": "rooms/c205.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "c0de99a8a2fe085e6a29d28e80d4bb4b0c75d1853d7403c657da917a50e9d7d2",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 6,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "six-sheet2.png",
+        "panel": 3,
+        "panelLayout": "3x2",
+        "cropBox": [
+          688,
+          5,
+          1019,
+          507
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 6 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        331,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C206",
+      "file": "rooms/c206.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "7a677395f1bc968ea6f6750cd572d551628da6226fc8b2a7ea1ffa97ac08a995",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "C206"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C301",
+      "file": "rooms/c301.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "dfcdf457196837dccbfd973b58f3070cb2cb0441c3f7a98f90d18474cfa4df5f",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 0,
+      "bunkUnitCount": 2,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "C301"
+      },
+      "visualProof": "Two bunk units with four visible mattresses.",
+      "sourceDimensions": [
+        508,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C302",
+      "file": "rooms/c302.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "3df6b8013ca7850656c3a19670281b3091aba635bf6cb4c007d05ec8e148fb27",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 6,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "six-sheet2.png",
+        "panel": 4,
+        "panelLayout": "3x2",
+        "cropBox": [
+          5,
+          517,
+          336,
+          1019
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 6 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        331,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C303",
+      "file": "rooms/c303.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "a22556a97664a97b90f29a3d91c4f47b91d412cb40634ea6eae4c6028b6838ce",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "C303"
+      },
+      "visualProof": "Two single beds; metadata incorrectly describes bunk beds.",
+      "sourceDimensions": [
+        508,
+        338
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C304",
+      "file": "rooms/c304.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "f904fba8a289d7315437aa3e96601f5094737d8068c1f4826f0891165e3df787",
+      "capacity": 4,
+      "bedCount": 4,
+      "mattressSurfaceCount": 4,
+      "singleBedCount": 4,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "four-sheet.png",
+        "panel": 2,
+        "panelLayout": "2x2",
+        "cropBox": [
+          517,
+          5,
+          1019,
+          507
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 4 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        502,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C305",
+      "file": "rooms/c305.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "15077170b79fc663222c40e4d210e2dac6701e11157adf15f1cf69310d6faed8",
+      "capacity": 6,
+      "bedCount": 6,
+      "mattressSurfaceCount": 6,
+      "singleBedCount": 0,
+      "bunkUnitCount": 3,
+      "layoutType": "bunk-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "retained-generated-photo",
+        "originalRoomCode": "C305"
+      },
+      "visualProof": "Three bunk units, two left and one rear, six visible sleeping surfaces.",
+      "sourceDimensions": [
+        508,
+        337
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    },
+    {
+      "roomCode": "C306",
+      "file": "rooms/c306.webp",
+      "width": 1200,
+      "height": 900,
+      "sha256": "acbbacd7441467c4e31ed96b53aa94e75dfe136534b8db949f2b27b0cf3840d8",
+      "capacity": 2,
+      "bedCount": 2,
+      "mattressSurfaceCount": 2,
+      "singleBedCount": 2,
+      "bunkUnitCount": 0,
+      "layoutType": "single-beds",
+      "visualCountStatus": "match",
+      "source": {
+        "kind": "new-generated-photo",
+        "sheet": "two-sheet.png",
+        "panel": 3,
+        "panelLayout": "2x2",
+        "cropBox": [
+          5,
+          517,
+          507,
+          1019
+        ]
+      },
+      "visualProof": "Panel visually reviewed before use: exactly 2 distinct single-bed mattresses and no extra sleeping surfaces.",
+      "sourceDimensions": [
+        502,
+        502
+      ],
+      "frame": "Full-bleed 4:3 view; central crop preserves all visually verified beds"
+    }
+  ],
+  "displayFrame": {
+    "width": 1200,
+    "height": 900,
+    "aspectRatio": "4:3",
+    "fullBleed": true,
+    "croppedSource": true,
+    "method": "Center-crop to same photo frame without distortion; visually rechecked every bed surface stays visible"
+  }
+}

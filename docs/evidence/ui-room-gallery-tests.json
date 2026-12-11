@@ -1,0 +1,354 @@
+{
+  "runCompleted": true,
+  "completedAtUtc": "2026-12-11T09:13:06.252Z",
+  "mode": "Actual local browser, 54 room assets + 9 gallery assets decoded and measured; room/gallery desktop and mobile",
+  "total": 20,
+  "passed": 20,
+  "checks": [
+    {
+      "name": "All room and gallery assets use the same complete 1200×900 4:3 source frame",
+      "passed": true,
+      "assetCount": 63,
+      "ratioErrors": []
+    },
+    {
+      "name": "Desktop room tile is full-frame 4:3",
+      "passed": true,
+      "kind": "room-tile",
+      "metrics": {
+        "width": 436.65625,
+        "height": 327.484375,
+        "ratio": 1.333365141466673,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 437,
+        "clientWidth": 437
+      }
+    },
+    {
+      "name": "All six visible room tiles are aligned same-size 4:3",
+      "passed": true,
+      "metrics": [
+        {
+          "width": 436.65625,
+          "height": 327.484375,
+          "ratio": 1.333365141466673,
+          "sourceRatio": 1.3333333333333333,
+          "complete": true
+        },
+        {
+          "width": 436.671875,
+          "height": 327.5,
+          "ratio": 1.3333492366412214,
+          "sourceRatio": 1.3333333333333333,
+          "complete": true
+        },
+        {
+          "width": 436.65625,
+          "height": 327.484375,
+          "ratio": 1.333365141466673,
+          "sourceRatio": 1.3333333333333333,
+          "complete": true
+        },
+        {
+          "width": 436.65625,
+          "height": 327.484375,
+          "ratio": 1.333365141466673,
+          "sourceRatio": 1.3333333333333333,
+          "complete": true
+        },
+        {
+          "width": 436.671875,
+          "height": 327.5,
+          "ratio": 1.3333492366412214,
+          "sourceRatio": 1.3333333333333333,
+          "complete": true
+        },
+        {
+          "width": 436.65625,
+          "height": 327.484375,
+          "ratio": 1.333365141466673,
+          "sourceRatio": 1.3333333333333333,
+          "complete": true
+        }
+      ]
+    },
+    {
+      "name": "Gallery main room image is full-frame 4:3",
+      "passed": true,
+      "kind": "room-main",
+      "metrics": {
+        "width": 744.800048828125,
+        "height": 558.5999755859375,
+        "ratio": 1.3333334790193554,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 760,
+        "clientWidth": 760
+      }
+    },
+    {
+      "name": "Gallery Hành lang minh họa · Ảnh minh họa",
+      "passed": true,
+      "kind": "gallery-extra",
+      "metrics": {
+        "width": 760,
+        "height": 570,
+        "ratio": 1.3333333333333333,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 760,
+        "clientWidth": 760
+      }
+    },
+    {
+      "name": "Gallery Góc học tập tham khảo · Ảnh minh họa",
+      "passed": true,
+      "kind": "gallery-extra",
+      "metrics": {
+        "width": 760,
+        "height": 570,
+        "ratio": 1.3333333333333333,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 760,
+        "clientWidth": 760
+      }
+    },
+    {
+      "name": "Gallery Mặt ngoài phòng minh họa · Ảnh minh họa",
+      "passed": true,
+      "kind": "gallery-extra",
+      "metrics": {
+        "width": 760,
+        "height": 570,
+        "ratio": 1.3333333333333333,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 760,
+        "clientWidth": 760
+      }
+    },
+    {
+      "name": "Capacity illustration shares the 4:3 gallery frame and exact bed count",
+      "passed": true,
+      "metrics": {
+        "width": 760,
+        "height": 570,
+        "ratio": 1.3333333333333333,
+        "beds": 4
+      }
+    },
+    {
+      "name": "Building view preserves full image in shared 4:3 frame",
+      "passed": true,
+      "metrics": {
+        "width": 760,
+        "height": 570,
+        "ratio": 1.3333333333333333,
+        "objectFit": "contain",
+        "naturalWidth": 860,
+        "naturalHeight": 511,
+        "complete": true
+      }
+    },
+    {
+      "name": "Gallery stable on 390px viewport",
+      "passed": true,
+      "metrics": {
+        "width": 362,
+        "height": 271.5,
+        "ratio": 1.3333333333333333,
+        "left": 14,
+        "right": 376,
+        "viewport": 390
+      }
+    },
+    {
+      "name": "390px main image remains 4:3",
+      "passed": true,
+      "kind": "room-main",
+      "metrics": {
+        "width": 362,
+        "height": 271.5,
+        "ratio": 1.3333333333333333,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 362,
+        "clientWidth": 362
+      }
+    },
+    {
+      "name": "390px gallery item 1 remains full-frame 4:3",
+      "passed": true,
+      "kind": "gallery-extra",
+      "metrics": {
+        "width": 362,
+        "height": 271.5,
+        "ratio": 1.3333333333333333,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 362,
+        "clientWidth": 362
+      }
+    },
+    {
+      "name": "390px gallery item 2 remains full-frame 4:3",
+      "passed": true,
+      "kind": "gallery-extra",
+      "metrics": {
+        "width": 362,
+        "height": 271.5,
+        "ratio": 1.3333333333333333,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 362,
+        "clientWidth": 362
+      }
+    },
+    {
+      "name": "390px gallery item 3 remains full-frame 4:3",
+      "passed": true,
+      "kind": "gallery-extra",
+      "metrics": {
+        "width": 362,
+        "height": 271.5,
+        "ratio": 1.3333333333333333,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 362,
+        "clientWidth": 362
+      }
+    },
+    {
+      "name": "Gallery stable on 1440px viewport",
+      "passed": true,
+      "metrics": {
+        "width": 760,
+        "height": 570,
+        "ratio": 1.3333333333333333,
+        "left": 340,
+        "right": 1100,
+        "viewport": 1440
+      }
+    },
+    {
+      "name": "1440px main image remains 4:3",
+      "passed": true,
+      "kind": "room-main",
+      "metrics": {
+        "width": 760,
+        "height": 570,
+        "ratio": 1.3333333333333333,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 760,
+        "clientWidth": 760
+      }
+    },
+    {
+      "name": "1440px gallery item 1 remains full-frame 4:3",
+      "passed": true,
+      "kind": "gallery-extra",
+      "metrics": {
+        "width": 760,
+        "height": 570,
+        "ratio": 1.3333333333333333,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 760,
+        "clientWidth": 760
+      }
+    },
+    {
+      "name": "1440px gallery item 2 remains full-frame 4:3",
+      "passed": true,
+      "kind": "gallery-extra",
+      "metrics": {
+        "width": 760,
+        "height": 570,
+        "ratio": 1.3333333333333333,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 760,
+        "clientWidth": 760
+      }
+    },
+    {
+      "name": "1440px gallery item 3 remains full-frame 4:3",
+      "passed": true,
+      "kind": "gallery-extra",
+      "metrics": {
+        "width": 760,
+        "height": 570,
+        "ratio": 1.3333333333333333,
+        "cssAspect": "4 / 3",
+        "objectFit": "cover",
+        "naturalWidth": 1200,
+        "naturalHeight": 900,
+        "sourceRatio": 1.3333333333333333,
+        "complete": true,
+        "scrollWidth": 760,
+        "clientWidth": 760
+      }
+    },
+    {
+      "name": "No browser errors",
+      "passed": true
+    }
+  ],
+  "browserErrors": [],
+  "sourceHashes": {
+    "web/app.js": "8d9188db968f3cb767e5fac69f49a59459c4d4e8c65fa08f5205790d05502d20",
+    "web/styles.css": "7c3600fd6223b557577e5aea13eba855e03c3e9d90df10d4dabcd46dadbe6547",
+    "web/assets/visual-provenance.json": "ca7bcb489cea86bb2d6c9a1d7b1f0e8950e6d7dcf96f2b46e4e54ef0c89019e8"
+  }
+}

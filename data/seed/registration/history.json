@@ -1,0 +1,482 @@
+[
+  {
+    "historyId": "HIST-SEED-SV181-1",
+    "registrationId": "REG-SEED-SV181",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV181",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV181"
+  },
+  {
+    "historyId": "HIST-SEED-SV181-2",
+    "registrationId": "REG-SEED-SV181",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV181"
+  },
+  {
+    "historyId": "HIST-SEED-SV181-3",
+    "registrationId": "REG-SEED-SV181",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV181",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV181"
+  },
+  {
+    "historyId": "HIST-SEED-SV181-4",
+    "registrationId": "REG-SEED-SV181",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV181",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV181"
+  },
+  {
+    "historyId": "HIST-SEED-SV182-1",
+    "registrationId": "REG-SEED-SV182",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV182",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV182"
+  },
+  {
+    "historyId": "HIST-SEED-SV182-2",
+    "registrationId": "REG-SEED-SV182",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV182"
+  },
+  {
+    "historyId": "HIST-SEED-SV182-3",
+    "registrationId": "REG-SEED-SV182",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV182",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV182"
+  },
+  {
+    "historyId": "HIST-SEED-SV182-4",
+    "registrationId": "REG-SEED-SV182",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV182",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV182"
+  },
+  {
+    "historyId": "HIST-SEED-SV183-1",
+    "registrationId": "REG-SEED-SV183",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV183",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV183"
+  },
+  {
+    "historyId": "HIST-SEED-SV183-2",
+    "registrationId": "REG-SEED-SV183",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV183"
+  },
+  {
+    "historyId": "HIST-SEED-SV183-3",
+    "registrationId": "REG-SEED-SV183",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV183",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV183"
+  },
+  {
+    "historyId": "HIST-SEED-SV183-4",
+    "registrationId": "REG-SEED-SV183",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV183",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV183"
+  },
+  {
+    "historyId": "HIST-SEED-SV184-1",
+    "registrationId": "REG-SEED-SV184",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV184",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV184"
+  },
+  {
+    "historyId": "HIST-SEED-SV184-2",
+    "registrationId": "REG-SEED-SV184",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV184"
+  },
+  {
+    "historyId": "HIST-SEED-SV184-3",
+    "registrationId": "REG-SEED-SV184",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV184",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV184"
+  },
+  {
+    "historyId": "HIST-SEED-SV184-4",
+    "registrationId": "REG-SEED-SV184",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV184",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV184"
+  },
+  {
+    "historyId": "HIST-SEED-SV185-1",
+    "registrationId": "REG-SEED-SV185",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV185",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV185"
+  },
+  {
+    "historyId": "HIST-SEED-SV185-2",
+    "registrationId": "REG-SEED-SV185",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV185"
+  },
+  {
+    "historyId": "HIST-SEED-SV185-3",
+    "registrationId": "REG-SEED-SV185",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV185",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV185"
+  },
+  {
+    "historyId": "HIST-SEED-SV185-4",
+    "registrationId": "REG-SEED-SV185",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV185",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV185"
+  },
+  {
+    "historyId": "HIST-SEED-SV186-1",
+    "registrationId": "REG-SEED-SV186",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV186",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV186"
+  },
+  {
+    "historyId": "HIST-SEED-SV186-2",
+    "registrationId": "REG-SEED-SV186",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV186"
+  },
+  {
+    "historyId": "HIST-SEED-SV186-3",
+    "registrationId": "REG-SEED-SV186",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV186",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV186"
+  },
+  {
+    "historyId": "HIST-SEED-SV186-4",
+    "registrationId": "REG-SEED-SV186",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV186",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV186"
+  },
+  {
+    "historyId": "HIST-SEED-SV187-1",
+    "registrationId": "REG-SEED-SV187",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV187",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV187"
+  },
+  {
+    "historyId": "HIST-SEED-SV187-2",
+    "registrationId": "REG-SEED-SV187",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV187"
+  },
+  {
+    "historyId": "HIST-SEED-SV187-3",
+    "registrationId": "REG-SEED-SV187",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV187",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV187"
+  },
+  {
+    "historyId": "HIST-SEED-SV187-4",
+    "registrationId": "REG-SEED-SV187",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV187",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV187"
+  },
+  {
+    "historyId": "HIST-SEED-SV188-1",
+    "registrationId": "REG-SEED-SV188",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV188",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV188"
+  },
+  {
+    "historyId": "HIST-SEED-SV188-2",
+    "registrationId": "REG-SEED-SV188",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV188"
+  },
+  {
+    "historyId": "HIST-SEED-SV188-3",
+    "registrationId": "REG-SEED-SV188",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV188",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV188"
+  },
+  {
+    "historyId": "HIST-SEED-SV188-4",
+    "registrationId": "REG-SEED-SV188",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV188",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV188"
+  },
+  {
+    "historyId": "HIST-SEED-SV189-1",
+    "registrationId": "REG-SEED-SV189",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV189",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV189"
+  },
+  {
+    "historyId": "HIST-SEED-SV189-2",
+    "registrationId": "REG-SEED-SV189",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV189"
+  },
+  {
+    "historyId": "HIST-SEED-SV189-3",
+    "registrationId": "REG-SEED-SV189",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV189",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV189"
+  },
+  {
+    "historyId": "HIST-SEED-SV189-4",
+    "registrationId": "REG-SEED-SV189",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV189",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV189"
+  },
+  {
+    "historyId": "HIST-SEED-SV190-1",
+    "registrationId": "REG-SEED-SV190",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV190",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV190"
+  },
+  {
+    "historyId": "HIST-SEED-SV190-2",
+    "registrationId": "REG-SEED-SV190",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV190"
+  },
+  {
+    "historyId": "HIST-SEED-SV190-3",
+    "registrationId": "REG-SEED-SV190",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV190",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV190"
+  },
+  {
+    "historyId": "HIST-SEED-SV190-4",
+    "registrationId": "REG-SEED-SV190",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV190",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV190"
+  },
+  {
+    "historyId": "HIST-SEED-SV191-1",
+    "registrationId": "REG-SEED-SV191",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV191",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV191"
+  },
+  {
+    "historyId": "HIST-SEED-SV191-2",
+    "registrationId": "REG-SEED-SV191",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV191"
+  },
+  {
+    "historyId": "HIST-SEED-SV191-3",
+    "registrationId": "REG-SEED-SV191",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV191",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV191"
+  },
+  {
+    "historyId": "HIST-SEED-SV191-4",
+    "registrationId": "REG-SEED-SV191",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV191",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV191"
+  },
+  {
+    "historyId": "HIST-SEED-SV192-1",
+    "registrationId": "REG-SEED-SV192",
+    "oldStatus": null,
+    "newStatus": "PENDING",
+    "changedBy": "SV192",
+    "changedAt": "2026-08-25T08:00:00Z",
+    "reason": "Submitted",
+    "correlationId": "seed-residence-SV192"
+  },
+  {
+    "historyId": "HIST-SEED-SV192-2",
+    "registrationId": "REG-SEED-SV192",
+    "oldStatus": "PENDING",
+    "newStatus": "APPROVED",
+    "changedBy": "admin01",
+    "changedAt": "2026-08-26T08:00:00Z",
+    "reason": "Approved",
+    "correlationId": "seed-residence-SV192"
+  },
+  {
+    "historyId": "HIST-SEED-SV192-3",
+    "registrationId": "REG-SEED-SV192",
+    "oldStatus": "APPROVED",
+    "newStatus": "ROOM_HELD",
+    "changedBy": "SV192",
+    "changedAt": "2026-08-27T09:00:00Z",
+    "reason": "Room selected and held",
+    "correlationId": "seed-residence-SV192"
+  },
+  {
+    "historyId": "HIST-SEED-SV192-4",
+    "registrationId": "REG-SEED-SV192",
+    "oldStatus": "ROOM_HELD",
+    "newStatus": "ALLOCATED",
+    "changedBy": "SV192",
+    "changedAt": "2026-08-27T10:00:00Z",
+    "reason": "Accommodation confirmed",
+    "correlationId": "seed-residence-SV192"
+  }
+]

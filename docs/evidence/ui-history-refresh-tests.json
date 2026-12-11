@@ -1,0 +1,364 @@
+{
+  "runCompleted": true,
+  "completedAtUtc": "2026-12-11T08:11:13.185Z",
+  "mode": "Read-only local browser against default running APIs; 100%, 125%, 150% CSS zoom for desktop and mobile",
+  "total": 8,
+  "passed": 8,
+  "checks": [
+    {
+      "name": "History refresh at 1440px, 100% zoom",
+      "passed": true,
+      "metrics": {
+        "button": {
+          "x": 566.484375,
+          "y": 757.262939453125,
+          "width": 82.640625,
+          "height": 33,
+          "right": 649.125,
+          "bottom": 790.262939453125
+        },
+        "icon": {
+          "x": 566.484375,
+          "y": 765.762939453125,
+          "width": 16,
+          "height": 16,
+          "right": 582.484375,
+          "bottom": 781.762939453125
+        },
+        "text": {
+          "x": 589.484375,
+          "y": 763.262939453125,
+          "width": 59.640625,
+          "height": 21,
+          "right": 649.125,
+          "bottom": 784.262939453125
+        },
+        "card": {
+          "x": 40,
+          "y": 736.262939453125,
+          "width": 634.125,
+          "height": 473.5625,
+          "right": 674.125,
+          "bottom": 1209.825439453125
+        },
+        "head": {
+          "x": 41,
+          "y": 737.262939453125,
+          "width": 632.125,
+          "height": 74,
+          "right": 673.125,
+          "bottom": 811.262939453125
+        },
+        "cssIconWidth": "16px",
+        "cssIconHeight": "16px",
+        "whiteSpace": "nowrap",
+        "computedFont": "14px",
+        "textContent": "Làm mới",
+        "textRangeWidth": 59.640625,
+        "clientWidth": 60,
+        "scrollWidth": 60,
+        "pageWidth": 1440,
+        "viewportWidth": 1440,
+        "buttonVisible": true
+      }
+    },
+    {
+      "name": "History refresh at 1440px, 125% zoom",
+      "passed": true,
+      "metrics": {
+        "button": {
+          "x": 537.34375,
+          "y": 931.3125,
+          "width": 103.3125,
+          "height": 41.25,
+          "right": 640.65625,
+          "bottom": 972.5625
+        },
+        "icon": {
+          "x": 537.34375,
+          "y": 941.9375,
+          "width": 20,
+          "height": 20,
+          "right": 557.34375,
+          "bottom": 961.9375
+        },
+        "text": {
+          "x": 566.09375,
+          "y": 938.8125,
+          "width": 74.5625,
+          "height": 26.25,
+          "right": 640.65625,
+          "bottom": 965.0625
+        },
+        "card": {
+          "x": 50,
+          "y": 905.3125,
+          "width": 621.65625,
+          "height": 591.25,
+          "right": 671.65625,
+          "bottom": 1496.5625
+        },
+        "head": {
+          "x": 51,
+          "y": 906.3125,
+          "width": 619.65625,
+          "height": 92.25,
+          "right": 670.65625,
+          "bottom": 998.5625
+        },
+        "cssIconWidth": "16px",
+        "cssIconHeight": "16px",
+        "whiteSpace": "nowrap",
+        "computedFont": "14px",
+        "textContent": "Làm mới",
+        "textRangeWidth": 74.5625,
+        "clientWidth": 60,
+        "scrollWidth": 60,
+        "pageWidth": 1440,
+        "viewportWidth": 1440,
+        "buttonVisible": true
+      }
+    },
+    {
+      "name": "History refresh at 1440px, 150% zoom",
+      "passed": true,
+      "metrics": {
+        "button": {
+          "x": 508.21875,
+          "y": 1116.296875,
+          "width": 123.96875,
+          "height": 49.5,
+          "right": 632.1875,
+          "bottom": 1165.796875
+        },
+        "icon": {
+          "x": 508.21875,
+          "y": 1129.046875,
+          "width": 24,
+          "height": 24,
+          "right": 532.21875,
+          "bottom": 1153.046875
+        },
+        "text": {
+          "x": 542.71875,
+          "y": 1125.296875,
+          "width": 89.46875,
+          "height": 31.5,
+          "right": 632.1875,
+          "bottom": 1156.796875
+        },
+        "card": {
+          "x": 60,
+          "y": 1085.296875,
+          "width": 609.1875,
+          "height": 708.8125,
+          "right": 669.1875,
+          "bottom": 1794.109375
+        },
+        "head": {
+          "x": 61,
+          "y": 1086.296875,
+          "width": 607.1875,
+          "height": 110.5,
+          "right": 668.1875,
+          "bottom": 1196.796875
+        },
+        "cssIconWidth": "16px",
+        "cssIconHeight": "16px",
+        "whiteSpace": "nowrap",
+        "computedFont": "14px",
+        "textContent": "Làm mới",
+        "textRangeWidth": 89.46875,
+        "clientWidth": 60,
+        "scrollWidth": 60,
+        "pageWidth": 1456,
+        "viewportWidth": 1440,
+        "buttonVisible": true
+      }
+    },
+    {
+      "name": "History refresh at 390px, 100% zoom",
+      "passed": true,
+      "metrics": {
+        "button": {
+          "x": 268.359375,
+          "y": 890.390625,
+          "width": 82.640625,
+          "height": 33,
+          "right": 351,
+          "bottom": 923.390625
+        },
+        "icon": {
+          "x": 268.359375,
+          "y": 898.890625,
+          "width": 16,
+          "height": 16,
+          "right": 284.359375,
+          "bottom": 914.890625
+        },
+        "text": {
+          "x": 291.359375,
+          "y": 896.390625,
+          "width": 59.640625,
+          "height": 21,
+          "right": 351,
+          "bottom": 917.390625
+        },
+        "card": {
+          "x": 18,
+          "y": 869.390625,
+          "width": 354,
+          "height": 449.125,
+          "right": 372,
+          "bottom": 1318.515625
+        },
+        "head": {
+          "x": 19,
+          "y": 870.390625,
+          "width": 352,
+          "height": 74,
+          "right": 371,
+          "bottom": 944.390625
+        },
+        "cssIconWidth": "16px",
+        "cssIconHeight": "16px",
+        "whiteSpace": "nowrap",
+        "computedFont": "14px",
+        "textContent": "Làm mới",
+        "textRangeWidth": 59.640625,
+        "clientWidth": 60,
+        "scrollWidth": 60,
+        "pageWidth": 390,
+        "viewportWidth": 390,
+        "buttonVisible": true
+      }
+    },
+    {
+      "name": "History refresh at 390px, 125% zoom",
+      "passed": true,
+      "metrics": {
+        "button": {
+          "x": 48.5,
+          "y": 1167.875,
+          "width": 103.3125,
+          "height": 41.25,
+          "right": 151.8125,
+          "bottom": 1209.125
+        },
+        "icon": {
+          "x": 48.5,
+          "y": 1178.5,
+          "width": 20,
+          "height": 20,
+          "right": 68.5,
+          "bottom": 1198.5
+        },
+        "text": {
+          "x": 77.25,
+          "y": 1175.375,
+          "width": 74.5625,
+          "height": 26.25,
+          "right": 151.8125,
+          "bottom": 1201.625
+        },
+        "card": {
+          "x": 22.5,
+          "y": 1096,
+          "width": 355,
+          "height": 691.875,
+          "right": 377.5,
+          "bottom": 1787.875
+        },
+        "head": {
+          "x": 23.5,
+          "y": 1097,
+          "width": 353,
+          "height": 138.125,
+          "right": 376.5,
+          "bottom": 1235.125
+        },
+        "cssIconWidth": "16px",
+        "cssIconHeight": "16px",
+        "whiteSpace": "nowrap",
+        "computedFont": "14px",
+        "textContent": "Làm mới",
+        "textRangeWidth": 74.5625,
+        "clientWidth": 60,
+        "scrollWidth": 60,
+        "pageWidth": 400,
+        "viewportWidth": 390,
+        "buttonVisible": true
+      }
+    },
+    {
+      "name": "History refresh at 390px, 150% zoom",
+      "passed": true,
+      "metrics": {
+        "button": {
+          "x": 58,
+          "y": 1400.1875,
+          "width": 123.96875,
+          "height": 49.5,
+          "right": 181.96875,
+          "bottom": 1449.6875
+        },
+        "icon": {
+          "x": 58,
+          "y": 1412.9375,
+          "width": 24,
+          "height": 24,
+          "right": 82,
+          "bottom": 1436.9375
+        },
+        "text": {
+          "x": 92.5,
+          "y": 1409.1875,
+          "width": 89.46875,
+          "height": 31.5,
+          "right": 181.96875,
+          "bottom": 1440.6875
+        },
+        "card": {
+          "x": 27,
+          "y": 1314.140625,
+          "width": 426,
+          "height": 829.5625,
+          "right": 453,
+          "bottom": 2143.703125
+        },
+        "head": {
+          "x": 28,
+          "y": 1315.140625,
+          "width": 424,
+          "height": 165.546875,
+          "right": 452,
+          "bottom": 1480.6875
+        },
+        "cssIconWidth": "16px",
+        "cssIconHeight": "16px",
+        "whiteSpace": "nowrap",
+        "computedFont": "14px",
+        "textContent": "Làm mới",
+        "textRangeWidth": 89.46875,
+        "clientWidth": 60,
+        "scrollWidth": 60,
+        "pageWidth": 480,
+        "viewportWidth": 390,
+        "buttonVisible": true
+      }
+    },
+    {
+      "name": "Refresh reloads actual data and preserves compact button",
+      "passed": true
+    },
+    {
+      "name": "No browser script errors",
+      "passed": true
+    }
+  ],
+  "browserErrors": [],
+  "sourceHashes": {
+    "web/app.js": "8d9188db968f3cb767e5fac69f49a59459c4d4e8c65fa08f5205790d05502d20",
+    "web/styles.css": "61ebe4ca7033893875a40870459b6e946bf31017e60a5bbb69468922ddedba71"
+  }
+}

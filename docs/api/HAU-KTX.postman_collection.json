@@ -1,0 +1,387 @@
+{
+  "info": {
+    "name": "HAU KTX – Duyệt hồ sơ trước, chọn phòng sau",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Luồng có dữ liệu thật. Tạo hồ sơ trước duyệt, chọn phòng và xác nhận sau APPROVED. Dùng tài khoản chưa có hồ sơ hiệu lực khi chạy lại. Không gọi reserve trực tiếp từ client. Các khóa được tạo một lần để gửi lại cùng request không tạo dữ liệu trùng. Khi bắt đầu phiên kiểm thử mới trên dữ liệu sạch, xóa applicationKey, selectionKey và correlationId trong Collection Variables."
+  },
+  "variable": [
+    {
+      "key": "studentToken",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "studentId",
+      "value": "SV001"
+    },
+    {
+      "key": "registrationId",
+      "value": ""
+    },
+    {
+      "key": "pendingRegistrationId",
+      "value": ""
+    },
+    {
+      "key": "roomId",
+      "value": "ROOM-A101"
+    },
+    {
+      "key": "applicationKey",
+      "value": ""
+    },
+    {
+      "key": "selectionKey",
+      "value": ""
+    },
+    {
+      "key": "correlationId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Đăng nhập sinh viên",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:5001/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"student01\",\n  \"password\": \"student123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "if(pm.response.code===200){const x=pm.response.json();pm.collectionVariables.set('studentToken',x.token);pm.collectionVariables.set('studentId',x.user.studentId);}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Nộp hồ sơ (chưa chọn phòng)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{studentToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{applicationKey}}"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "{{correlationId}}"
+          }
+        ],
+        "url": "http://localhost:5003/api/registrations",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": \"{{studentId}}\",\n  \"startDate\": \"2027-01-01\",\n  \"endDate\": \"2027-06-30\",\n  \"note\": \"Đăng ký kỳ học II\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Tạo PENDING',()=>pm.expect([200,201]).to.include(pm.response.code));",
+              "if(pm.response.code<300){const x=pm.response.json();pm.collectionVariables.set('registrationId',x.registrationId);pm.test('Chưa có phòng',()=>pm.expect(x.roomId||null).to.eql(null));}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03. Đăng nhập quản trị viên",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://localhost:5001/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin01\",\n  \"password\": \"admin123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "if(pm.response.code===200)pm.collectionVariables.set('adminToken',pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04. Duyệt hồ sơ",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}"
+          }
+        ],
+        "url": "http://localhost:5003/api/registrations/{{registrationId}}/approve",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('APPROVED',()=>pm.expect(pm.response.json().status).to.eql('APPROVED'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05. Danh sách phòng còn chỗ",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:5002/api/rooms/available"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200',()=>pm.response.to.have.status(200));",
+              "if(pm.response.code===200){const rooms=pm.response.json();if(rooms.length)pm.collectionVariables.set('roomId',rooms[0].roomId);}"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06. Chọn phòng sau duyệt",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{studentToken}}"
+          },
+          {
+            "key": "Idempotency-Key",
+            "value": "{{selectionKey}}"
+          },
+          {
+            "key": "X-Correlation-ID",
+            "value": "{{correlationId}}"
+          }
+        ],
+        "url": "http://localhost:5003/api/registrations/{{registrationId}}/select-room",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"roomId\": \"{{roomId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('ROOM_HELD',()=>pm.expect(pm.response.json().status).to.eql('ROOM_HELD'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07. Xác nhận phòng",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{studentToken}}"
+          }
+        ],
+        "url": "http://localhost:5003/api/registrations/{{registrationId}}/confirm-room",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('ALLOCATED',()=>pm.expect(pm.response.json().status).to.eql('ALLOCATED'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08. Lịch sử hồ sơ",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{studentToken}}"
+          }
+        ],
+        "url": "http://localhost:5003/api/registrations/{{registrationId}}/history"
+      }
+    },
+    {
+      "name": "09. Danh sách hồ sơ của tôi",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{studentToken}}"
+          }
+        ],
+        "url": "http://localhost:5003/api/registrations/student/{{studentId}}"
+      }
+    },
+    {
+      "name": "10. Hủy PENDING (chạy với hồ sơ mới)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{studentToken}}"
+          }
+        ],
+        "url": "http://localhost:5003/api/registrations/{{pendingRegistrationId}}/cancel",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "11. Tình trạng Student",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:5001/health"
+      }
+    },
+    {
+      "name": "12. Tình trạng Dormitory",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:5002/health"
+      }
+    },
+    {
+      "name": "13. Tình trạng Registration",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "http://localhost:5003/health"
+      }
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "for (const key of ['applicationKey','selectionKey','correlationId']) { if (!pm.collectionVariables.get(key)) pm.collectionVariables.set(key, pm.variables.replaceIn('{{$guid}}')); }"
+        ]
+      }
+    }
+  ]
+}

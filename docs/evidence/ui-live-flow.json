@@ -1,0 +1,95 @@
+{
+  "timestampUtc": "2026-12-11T09:32:44.008Z",
+  "mode": "Actual UI against isolated services with copied synthetic seed data",
+  "roomId": "ROOM-A101",
+  "stages": [
+    {
+      "stage": "Before application",
+      "reservedSlots": 0,
+      "occupiedSlots": 0,
+      "availableSlots": 4
+    },
+    {
+      "stage": "After application",
+      "reservedSlots": 0,
+      "occupiedSlots": 0,
+      "availableSlots": 4
+    },
+    {
+      "stage": "After approval",
+      "reservedSlots": 0,
+      "occupiedSlots": 0,
+      "availableSlots": 4
+    },
+    {
+      "stage": "After selection",
+      "reservedSlots": 1,
+      "occupiedSlots": 0,
+      "availableSlots": 3
+    },
+    {
+      "stage": "After confirmation",
+      "reservedSlots": 0,
+      "occupiedSlots": 1,
+      "availableSlots": 3
+    }
+  ],
+  "registrationId": "REG-1e77d075f391",
+  "finalStatus": "ALLOCATED",
+  "applicationDetails": {
+    "email": "student01@example.edu.vn",
+    "phone": "0900000001",
+    "address": "Hà Nội",
+    "emergencyContactName": "Nguyễn Văn An",
+    "emergencyContactPhone": "0900000099",
+    "emergencyRelationship": "Bố",
+    "semester": "Học kỳ 1, năm học 2026–2027",
+    "reason": "Gia đình ở xa trường, cần chỗ ở ổn định để thuận tiện học tập.",
+    "specialNeeds": "Không có nhu cầu đặc biệt.",
+    "declarationAccepted": true
+  },
+  "history": [
+    {
+      "historyId": "H-56ecf731de94",
+      "registrationId": "REG-1e77d075f391",
+      "oldStatus": null,
+      "newStatus": "PENDING",
+      "changedBy": "student01",
+      "changedAt": "2026-12-11T09:32:48.5723688Z",
+      "reason": "Submitted",
+      "correlationId": "32b29cb2-031b-4f91-8b2c-ea90241fbd07"
+    },
+    {
+      "historyId": "H-a9ac5ef0e867",
+      "registrationId": "REG-1e77d075f391",
+      "oldStatus": "PENDING",
+      "newStatus": "APPROVED",
+      "changedBy": "admin01",
+      "changedAt": "2026-12-11T09:32:56.6643415Z",
+      "reason": "Hồ sơ hợp lệ, đủ điều kiện đăng ký lưu trú.",
+      "correlationId": "32b29cb2-031b-4f91-8b2c-ea90241fbd07"
+    },
+    {
+      "historyId": "H-1a4fbf36a9f2",
+      "registrationId": "REG-1e77d075f391",
+      "oldStatus": "APPROVED",
+      "newStatus": "ROOM_HELD",
+      "changedBy": "student01",
+      "changedAt": "2026-12-11T09:33:01.0299392Z",
+      "reason": "Room selected and held",
+      "correlationId": "32b29cb2-031b-4f91-8b2c-ea90241fbd07"
+    },
+    {
+      "historyId": "H-a02ab54c2395",
+      "registrationId": "REG-1e77d075f391",
+      "oldStatus": "ROOM_HELD",
+      "newStatus": "ALLOCATED",
+      "changedBy": "student01",
+      "changedAt": "2026-12-11T09:33:06.014106Z",
+      "reason": "Accommodation confirmed",
+      "correlationId": "32b29cb2-031b-4f91-8b2c-ea90241fbd07"
+    }
+  ],
+  "browserErrors": [],
+  "passed": true
+}

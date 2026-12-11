@@ -1,0 +1,90 @@
+{
+  "runCompleted": true,
+  "completedAtUtc": "2026-12-11T07:38:52.477Z",
+  "mode": "Actual browser + isolated HTTP services 5501-5503, copied seed, no default data changes",
+  "total": 20,
+  "passed": 20,
+  "checks": [
+    {
+      "name": "Three-step form shows real read-only identity",
+      "passed": true
+    },
+    {
+      "name": "Required emergency contact prevents advance",
+      "passed": true
+    },
+    {
+      "name": "Wizard submits PENDING without selecting room",
+      "passed": true
+    },
+    {
+      "name": "API persists every application snapshot field",
+      "passed": true
+    },
+    {
+      "name": "Student profile is not mutated by registration snapshot",
+      "passed": true
+    },
+    {
+      "name": "Pending tracking shows persisted submission event and snapshot",
+      "passed": true
+    },
+    {
+      "name": "Pending student cannot choose any room",
+      "passed": true
+    },
+    {
+      "name": "Approved status unlocks choose-room action",
+      "passed": true
+    },
+    {
+      "name": "Approval note and real actor appear in inline history",
+      "passed": true
+    },
+    {
+      "name": "Room detail has all four actual capacity counters",
+      "passed": true
+    },
+    {
+      "name": "Capacity diagram has exactly two sleeping surfaces",
+      "passed": true
+    },
+    {
+      "name": "Real approved→held→allocated UI flow",
+      "passed": true
+    },
+    {
+      "name": "Full room card is visually neutral and still opens detail",
+      "passed": true
+    },
+    {
+      "name": "Full room detail disables choice and shows alternatives",
+      "passed": true
+    },
+    {
+      "name": "Full room actual counters sum to capacity",
+      "passed": true
+    },
+    {
+      "name": "Mobile tracking has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "Review modal persists the actual rejection reason",
+      "passed": true
+    },
+    {
+      "name": "No browser JavaScript errors",
+      "passed": true
+    },
+    {
+      "name": "History refresh icon stays 16px on mobile",
+      "passed": true
+    },
+    {
+      "name": "Allocated tracking hides stale hold deadline",
+      "passed": true
+    }
+  ],
+  "browserErrors": []
+}

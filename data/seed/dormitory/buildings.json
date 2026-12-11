@@ -1,0 +1,29 @@
+[
+  {
+    "buildingId": "BLD-A",
+    "buildingName": "Tòa A",
+    "address": "Khu ký túc xá HAU",
+    "status": "ACTIVE",
+    "imageUrl": "/assets/buildings/toa-a.webp",
+    "description": "Không gian gần khu học tập, thuận tiện di chuyển đến các giảng đường.",
+    "floorCount": 3
+  },
+  {
+    "buildingId": "BLD-B",
+    "buildingName": "Tòa B",
+    "address": "Khu ký túc xá HAU",
+    "status": "ACTIVE",
+    "imageUrl": "/assets/buildings/toa-b.webp",
+    "description": "Khu ở yên tĩnh, đón ánh sáng tự nhiên và nhìn ra sân nội khu.",
+    "floorCount": 3
+  },
+  {
+    "buildingId": "BLD-C",
+    "buildingName": "Tòa C",
+    "address": "Khu ký túc xá HAU",
+    "status": "ACTIVE",
+    "imageUrl": "/assets/buildings/toa-c.webp",
+    "description": "Khu ở thoáng mát, gần sân sinh hoạt chung và lối đi bộ.",
+    "floorCount": 3
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "runCompleted": true,
+  "completedAtUtc": "2026-12-11T06:03:28.367711+00:00",
+  "baseUrl": "http://localhost:3000",
+  "mode": "Read-only browser checks against running Student, Dormitory and Registration APIs",
+  "total": 18,
+  "passed": 18,
+  "checks": [
+    {
+      "name": "Sinh viên dùng thanh điều hướng ngang",
+      "passed": true
+    },
+    {
+      "name": "Hiển thị đủ ba tòa nhà",
+      "passed": true
+    },
+    {
+      "name": "Bộ chữ nội dung 16px",
+      "passed": true
+    },
+    {
+      "name": "Ảnh phòng hiển thị",
+      "passed": true
+    },
+    {
+      "name": "Tòa A có 18 phòng",
+      "passed": true
+    },
+    {
+      "name": "Một tầng có 6 phòng",
+      "passed": true
+    },
+    {
+      "name": "Cả sáu ảnh phòng có địa chỉ khác nhau",
+      "passed": true
+    },
+    {
+      "name": "Chi tiết có ảnh, diện tích và tiện nghi",
+      "passed": true
+    },
+    {
+      "name": "Esc đóng chi tiết",
+      "passed": true
+    },
+    {
+      "name": "Chi tiết hồ sơ có đủ ngày, sinh viên và phòng",
+      "passed": true
+    },
+    {
+      "name": "Danh sách khoảng 200 sinh viên",
+      "passed": true
+    },
+    {
+      "name": "Phân trang 10 sinh viên mỗi trang",
+      "passed": true
+    },
+    {
+      "name": "Chuyển trang sinh viên",
+      "passed": true
+    },
+    {
+      "name": "Tìm mã sinh viên",
+      "passed": true
+    },
+    {
+      "name": "Hồ sơ sinh viên có liên hệ",
+      "passed": true
+    },
+    {
+      "name": "Điện thoại không tràn ngang",
+      "passed": true
+    },
+    {
+      "name": "Điện thoại lọc đủ 6 phòng",
+      "passed": true
+    },
+    {
+      "name": "Không có lỗi JavaScript",
+      "passed": true
+    }
+  ],
+  "browserErrors": [],
+  "sourceFiles": [
+    {
+      "path": "web/app.js",
+      "sha256": "00f1e502c460c030f4a783c3cbc71995d48e2ecb3afa0784e88fa205d0594c1a"
+    },
+    {
+      "path": "web/styles.css",
+      "sha256": "b69841abf063450a72f6515ec644432bf26c96b3056c84b93b9e33eceab6667b"
+    },
+    {
+      "path": "web/index.html",
+      "sha256": "d5aad70252d510a3b8942c9bf7b11ef855650311d594530d6ea94f3a1c337a29"
+    },
+    {
+      "path": "web/assets/fonts/fonts.css",
+      "sha256": "fafd41523d428ad28b7e263f8d66b8a2c639141fb0406f9aaa8ffa3f92e88972"
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "notes": [
+    "All browser screenshots used for visual review were captured from the running local product.",
+    "The checks did not create, approve, select, confirm or cancel business records."
+  ]
+}

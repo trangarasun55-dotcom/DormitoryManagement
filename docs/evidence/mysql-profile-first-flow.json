@@ -1,0 +1,683 @@
+{
+  "script": "tests/backend/profile-first-flow.ps1",
+  "timestampUtc": "2026-12-11T11:51:53.6509099Z",
+  "storage": "MySQL; temporary prefixed databases removed after the run",
+  "runCompleted": true,
+  "passed": 115,
+  "total": 115,
+  "failure": null,
+  "tests": [
+    {
+      "name": "student login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "administrator workflow login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "admin login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "anonymous cannot list operational data http://localhost:5102/api/reservations",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "student cannot list operational data http://localhost:5102/api/reservations",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "administrator can list operational data http://localhost:5102/api/reservations",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "anonymous cannot list operational data http://localhost:5103/api/process-logs",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "student cannot list operational data http://localhost:5103/api/process-logs",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "administrator can list operational data http://localhost:5103/api/process-logs",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "submitted initial room A206 is full through MySQL-backed reservations",
+      "passed": true
+    },
+    {
+      "name": "submitted initial room B204 is full through MySQL-backed reservations",
+      "passed": true
+    },
+    {
+      "name": "submitted initial room C202 is full through MySQL-backed reservations",
+      "passed": true
+    },
+    {
+      "name": "MySQL-backed initial occupancy contains 12 confirmed reservations in the real API",
+      "passed": true
+    },
+    {
+      "name": "administrator lists supported account roles",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "removed manager demo login is unavailable on clean data",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "account creation rejects removed role",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "account update rejects removed role",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "student cannot list other student profiles",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "student service rejects removed-role token",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "dormitory service rejects removed-role token",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "registration service rejects removed-role token",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "unique student creation 1",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "unique student creation 2",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "retrieve distinct student UNIQUE-1",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "retrieve distinct student UNIQUE-2",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "reject blank profile name update",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "reject duplicate student code update",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "valid profile contact update",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "direct room hold bypass",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "form rejects invalid email length=12",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "form rejects invalid phone length=3",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "form rejects invalid address length=1",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "form rejects invalid emergencyContactName length=1",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "form rejects invalid emergencyContactPhone length=4",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "form rejects invalid emergencyRelationship length=0",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "form rejects invalid semester length=1",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "form rejects invalid reason length=9",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "form rejects invalid reason length=501",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "form rejects invalid specialNeeds length=301",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "form rejects invalid declarationAccepted length=5",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "form rejects same-day end date",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "create",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "submitted contact phones normalize spaces and dots",
+      "passed": true
+    },
+    {
+      "name": "submitted reason and declaration are returned as application snapshot",
+      "passed": true
+    },
+    {
+      "name": "same create key replay",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "same create key conflicting body",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "same create key conflicting application snapshot",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "changed snapshot is an idempotency conflict",
+      "passed": true
+    },
+    {
+      "name": "read submitted application details",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "submitted semester and emergency contact persist",
+      "passed": true
+    },
+    {
+      "name": "submitting a contact snapshot does not modify Student-owned profile",
+      "passed": true
+    },
+    {
+      "name": "update student contact after application submission",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "read application after student profile change",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "later Student profile edits leave submitted application snapshot unchanged",
+      "passed": true
+    },
+    {
+      "name": "selection before approval",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "approval note enforces maximum length",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "approve",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "owning student reads approval history",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "approval history retains actual note, actor and correlation",
+      "passed": true
+    },
+    {
+      "name": "select room despite final journal marker failure",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "remote hold after journal marker failure",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "journal marker reconciliation",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "administrator lists persisted reservations after hold",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "reservation list contains the actual saved hold once",
+      "passed": true
+    },
+    {
+      "name": "administrator lists persisted saga journal after hold",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "process list carries actual registration, reservation and correlation identifiers",
+      "passed": true
+    },
+    {
+      "name": "registration after journal marker reconciliation",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "same select key replay",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "same select key conflicting body",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "cancel held registration",
+      "expectedStatus": 409,
+      "actualStatus": 409,
+      "passed": true
+    },
+    {
+      "name": "anonymous reservation access",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "passed": true
+    },
+    {
+      "name": "confirm room",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "registration history access",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "confirmation replay",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "second workflow create",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "cancel pending profile",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "create idempotency persistence failure after saved history",
+      "expectedStatus": 500,
+      "actualStatus": 500,
+      "passed": true
+    },
+    {
+      "name": "registrations after create rollback",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "create same key after rolled back persistence failure",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "cancel retried profile",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "create profile for rejection review",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "rejection requires a reason",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "rejection requires meaningful reason length",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "reject profile with actual administrator reason",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "read rejected profile history",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "rejection history retains the actual reason and administrator",
+      "passed": true
+    },
+    {
+      "name": "create additional student account",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "reject empty account username update",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "reject empty account username update",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "reject missing student account reference update",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "reject invalid account role update",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "reject short updated account password",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "passed": true
+    },
+    {
+      "name": "valid account update preserves omitted password",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "second student login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "foreign student confirmation",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "passed": true
+    },
+    {
+      "name": "fault demonstration create",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "fault demonstration approve",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "injected registration persistence failure",
+      "expectedStatus": 500,
+      "actualStatus": 500,
+      "passed": true
+    },
+    {
+      "name": "slow committed reserve response",
+      "expectedStatus": 504,
+      "actualStatus": 504,
+      "passed": true
+    },
+    {
+      "name": "timeout reconciliation",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "timeout key replay",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "test setup release",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "released hold reconciliation",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "short hold selection",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "expired hold reconciliation",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "one slot race room",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "passed": true
+    },
+    {
+      "name": "registration after process restart",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "application snapshot survives all service process restarts",
+      "passed": true
+    },
+    {
+      "name": "room after process restart",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "history after process restart",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "actual approval note and actor survive process restart",
+      "passed": true
+    },
+    {
+      "name": "operational reservations after process restart",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "confirmed reservation remains in operational list after restart",
+      "passed": true
+    },
+    {
+      "name": "operational saga journal after process restart",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "passed": true
+    },
+    {
+      "name": "saved process journal correlation survives restart",
+      "passed": true
+    }
+  ],
+  "verifiedInvariants": [
+    "Submitting or approving a profile does not hold or occupy a room.",
+    "Only the approved owning student selects a room; confirmation rejects a different student.",
+    "Idempotency retries preserve registration and reservation identifiers.",
+    "ReservedSlots changes to OccupiedSlots once on confirmation.",
+    "A failed local save compensates the previously committed room hold.",
+    "A delayed committed response returns an ambiguous timeout and reconciles to the same hold.",
+    "Released or expired holds reopen selection without adding occupancy.",
+    "Two concurrent internal requests for one remaining slot produce one 201 and one 409.",
+    "A final saga journal marker failure preserves the committed hold and idempotent response.",
+    "Failed creation rolls back the registration and saved submission history; the same key can be retried.",
+    "Distinct student identities resolve independently; invalid account updates do not break login.",
+    "Only ADMIN and STUDENT are accepted; removed-role tokens cannot access protected endpoints in any service.",
+    "Three-step form details are validated, stored as an immutable submitted snapshot, and included in idempotency conflicts.",
+    "Operational lists require ADMIN and expose actual persisted reservations and correlated saga journals.",
+    "Application details and operational records survive process restart in MySQL-backed stores.",
+    "Administrator approval notes and required rejection reasons remain visible in the persisted review history."
+  ]
+}

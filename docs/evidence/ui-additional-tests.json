@@ -1,0 +1,45 @@
+{
+  "timestampUtc": "2026-12-11T09:34:26.909Z",
+  "mode": "Actual UI against isolated services with copied synthetic seed data",
+  "passed": true,
+  "total": 9,
+  "checks": [
+    {
+      "name": "Student contact update survives page reload",
+      "passed": true
+    },
+    {
+      "name": "Room cards use equal full-frame 4:3 images",
+      "passed": true
+    },
+    {
+      "name": "All room gallery photos share the complete 4:3 frame",
+      "passed": true
+    },
+    {
+      "name": "Blank account username is blocked by browser validation",
+      "passed": true
+    },
+    {
+      "name": "Admin account creation appears in refreshed table",
+      "passed": true
+    },
+    {
+      "name": "Admin account rename persists in refreshed table",
+      "passed": true
+    },
+    {
+      "name": "Renamed account signs in with unchanged password",
+      "passed": true
+    },
+    {
+      "name": "Renamed administrator retains administration navigation",
+      "passed": true
+    },
+    {
+      "name": "All three business-service health checks return UP",
+      "passed": true
+    }
+  ],
+  "browserErrors": []
+}

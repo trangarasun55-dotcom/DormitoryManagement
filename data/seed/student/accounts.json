@@ -1,0 +1,25 @@
+[
+  {
+    "accountId": "A001",
+    "studentId": "SV001",
+    "username": "student01",
+    "passwordHash": "PBKDF2$120000$G1LQtWBns0Wr3sJWq3TLTg==$uMZEhymdw9Y890vRMdfNwF5uWMXBF1gJSvUa4TN1ciM=",
+    "role": "STUDENT",
+    "isActive": true
+  },
+  {
+    "accountId": "A003",
+    "username": "admin01",
+    "passwordHash": "PBKDF2$120000$S+ToF+g2IZfHEKV7KF8tQw==$Yb8C27qgrnTfodRhX7JMhlYtDysGgrqyHB/nHIZtJhs=",
+    "role": "ADMIN",
+    "isActive": true
+  },
+  {
+    "accountId": "A-77dcddc3e3",
+    "studentId": "SV002",
+    "username": "student02",
+    "passwordHash": "PBKDF2$120000$5Tp0FVrloBFK24l/a9+K5g==$23T13/ywrZaDTBmh9w6hNd6/Qgn/qkXT31aeOOkkIDo=",
+    "role": "STUDENT",
+    "isActive": true
+  }
+]

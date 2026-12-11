@@ -1,0 +1,403 @@
+{
+  "script": "tests/backend/catalog-integrity.ps1",
+  "timestampUtc": "2026-12-11T12:09:35.4733572Z",
+  "storage": "static MySQL seed/catalog validation",
+  "runCompleted": true,
+  "passed": 98,
+  "total": 98,
+  "failure": null,
+  "tests": [
+    {
+      "name": "Catalog contains exactly 200 synthetic students",
+      "passed": true
+    },
+    {
+      "name": "Student IDs are unique",
+      "passed": true
+    },
+    {
+      "name": "Student codes are unique",
+      "passed": true
+    },
+    {
+      "name": "Every student seed has a name and email",
+      "passed": true
+    },
+    {
+      "name": "Seed includes the two student accounts and administrator account",
+      "passed": true
+    },
+    {
+      "name": "Seed uses only the ADMIN and STUDENT roles",
+      "passed": true
+    },
+    {
+      "name": "Account usernames are unique",
+      "passed": true
+    },
+    {
+      "name": "Every student account links to a seeded student",
+      "passed": true
+    },
+    {
+      "name": "Administrator account is not attached to a student record",
+      "passed": true
+    },
+    {
+      "name": "Catalog contains three buildings",
+      "passed": true
+    },
+    {
+      "name": "Building IDs are unique",
+      "passed": true
+    },
+    {
+      "name": "Each building uses a distinct cover image",
+      "passed": true
+    },
+    {
+      "name": "All building image paths exist in the web assets",
+      "passed": true
+    },
+    {
+      "name": "Catalog contains 54 rooms",
+      "passed": true
+    },
+    {
+      "name": "Room IDs are unique",
+      "passed": true
+    },
+    {
+      "name": "Room codes are unique",
+      "passed": true
+    },
+    {
+      "name": "Every room points to a distinct illustration",
+      "passed": true
+    },
+    {
+      "name": "All room image paths exist in the web assets",
+      "passed": true
+    },
+    {
+      "name": "Every room has descriptive and amenity data",
+      "passed": true
+    },
+    {
+      "name": "Room capacities match the illustrated 2/4/6-bed types",
+      "passed": true
+    },
+    {
+      "name": "BLD-A has exactly 18 rooms",
+      "passed": true
+    },
+    {
+      "name": "BLD-A has three floors with six rooms each",
+      "passed": true
+    },
+    {
+      "name": "BLD-B has exactly 18 rooms",
+      "passed": true
+    },
+    {
+      "name": "BLD-B has three floors with six rooms each",
+      "passed": true
+    },
+    {
+      "name": "BLD-C has exactly 18 rooms",
+      "passed": true
+    },
+    {
+      "name": "BLD-C has three floors with six rooms each",
+      "passed": true
+    },
+    {
+      "name": "Initial residence data has 12 reservations",
+      "passed": true
+    },
+    {
+      "name": "Initial reservations are confirmed",
+      "passed": true
+    },
+    {
+      "name": "Reservation IDs are unique",
+      "passed": true
+    },
+    {
+      "name": "Reservations reference seeded rooms and students",
+      "passed": true
+    },
+    {
+      "name": "Initial residence data has 12 allocated registrations",
+      "passed": true
+    },
+    {
+      "name": "Initial registrations are allocated",
+      "passed": true
+    },
+    {
+      "name": "Registrations reference seeded students and rooms",
+      "passed": true
+    },
+    {
+      "name": "Every allocated registration links to its matching confirmed reservation",
+      "passed": true
+    },
+    {
+      "name": "Initial residence history has four rows per registration",
+      "passed": true
+    },
+    {
+      "name": "Each residence history follows submit, review, hold and confirmation with one correlation ID",
+      "passed": true
+    },
+    {
+      "name": "Demo login students remain available for a new application",
+      "passed": true
+    },
+    {
+      "name": "Transient deduplication and saga records start empty",
+      "passed": true
+    },
+    {
+      "name": "Room A101 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A102 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A103 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A104 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A105 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A106 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A201 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A202 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A203 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A204 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A205 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A206 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A301 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A302 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A303 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A304 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A305 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room A306 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B101 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B102 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B103 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B104 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B105 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B106 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B201 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B202 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B203 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B204 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B205 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B206 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B301 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B302 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B303 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B304 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B305 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room B306 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C101 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C102 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C103 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C104 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C105 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C106 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C201 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C202 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C203 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C204 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C205 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C206 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C301 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C302 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C303 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C304 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C305 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Room C306 slot counters match confirmed reservations",
+      "passed": true
+    },
+    {
+      "name": "Exactly three seeded rooms are full",
+      "passed": true
+    },
+    {
+      "name": "Service persistence has no JSON-file runtime fallback",
+      "passed": true
+    },
+    {
+      "name": "Default launcher refuses to start without MySQL configuration",
+      "passed": true
+    },
+    {
+      "name": "Student and demo account catalogs are embedded in the service",
+      "passed": true
+    },
+    {
+      "name": "Room occupancy seed is embedded in the service",
+      "passed": true
+    },
+    {
+      "name": "Initial review history seed is embedded in the service",
+      "passed": true
+    }
+  ]
+}
