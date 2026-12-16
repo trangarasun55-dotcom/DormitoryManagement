@@ -31,21 +31,21 @@ AccountWrite gồm `username`, `password`, `role`, `studentId`, `isActive`. Role
 | HTTP và đường dẫn | Quyền | Body / kết quả |
 |---|---|---|
 | GET `/api/buildings` | Công khai | Danh sách tòa nhà |
-| POST `/api/buildings` | Quản trị viên | `{buildingId,buildingName,address,status}` → 201; 409 mã trùng |
+| POST `/api/buildings` | Quản trị viên | `{buildingId,buildingName,address,status,gender}` → 201; `gender` là `Nam`, `Nữ` hoặc `Tất cả`; 409 mã trùng |
 | GET `/api/rooms` | Công khai | Danh sách phòng và các bộ đếm chỗ |
 | GET `/api/rooms/available` | Công khai | Chỉ phòng ACTIVE còn chỗ |
 | GET `/api/rooms/{id}` | Công khai | Phòng theo ID/mã; 404 nếu không có |
 | POST `/api/rooms` | Quản trị viên | RoomWrite → 201 Room |
-| PUT `/api/rooms/{id}` | Quản trị viên | RoomWrite → 200 Room; 409 nếu sức chứa nhỏ hơn số chỗ đã giữ/đang dùng |
-| POST `/api/rooms/{id}/reserve` | Nội bộ | HoldRequest → 201 HELD; gọi lại cùng request trả 200; phòng đầy trả 409 |
+| PUT `/api/rooms/{id}` | Quản trị viên | RoomWrite → 200 Room; 409 nếu sức chứa nhỏ hơn số chỗ đã giữ/đang dùng hoặc đổi khu không hợp lệ |
+| POST `/api/rooms/{id}/reserve` | Nội bộ | HoldRequest gồm `studentId`, `requestId`, `gender` (`Nam`/`Nữ`) → 201 HELD; từ chối giới tính thiếu/sai với 409; gọi lại cùng request trả 200; phòng đầy trả 409 |
 | POST `/api/rooms/{id}/confirm` | Nội bộ | HoldRequest → 200 CONFIRMED; chuyển Reserved sang Occupied đúng một lần |
 | POST `/api/rooms/{id}/release` | Nội bộ | HoldRequest → 200 RELEASED; giải phóng chỗ theo trạng thái hiện tại |
 | GET `/api/reservations` | ADMIN | Toàn bộ Reservation lưu thực tế, sắp xếp `createdAt` mới nhất trước; sinh viên 403, chưa đăng nhập 401 |
 | GET `/api/reservations/{requestId}` | Chủ reservation / quản trị viên / nội bộ | Reservation; 404 nếu chưa thấy kết quả |
 
-RoomWrite gồm `roomCode`, `buildingId` hoặc `buildingName` thuộc tòa đã tồn tại, `floorNumber`, `roomType`, `capacity`, `price`, `status`; các trường mô tả tùy chọn gồm `imageUrl`, `description`, `areaSqm`, `amenities` (mảng chuỗi). Bỏ qua các trường mô tả khi PUT sẽ giữ thông tin đã có. Status là ACTIVE/MAINTENANCE/INACTIVE. Room trả thêm `roomId`, `reservedSlots`, `occupiedSlots`, `availableSlots = capacity - reservedSlots - occupiedSlots`. Client không được đặt trực tiếp các bộ đếm.
+RoomWrite gồm `roomCode`, `buildingId` hoặc `buildingName` thuộc tòa đã tồn tại, `floorNumber`, `roomType`, `capacity`, `price`, `status`; `gender` chỉ chọn `Nam` hoặc `Nữ` và bắt buộc với tòa `Tất cả`. Tòa chỉ dành cho Nam/Nữ tự quyết định giới tính phòng; gán phòng khác giới tính tòa trả 409. Các trường mô tả tùy chọn gồm `imageUrl`, `description`, `areaSqm`, `amenities` (mảng chuỗi). Bỏ qua các trường mô tả khi PUT sẽ giữ thông tin đã có. Status là ACTIVE/MAINTENANCE/INACTIVE. Room trả thêm `roomId`, `gender`, `reservedSlots`, `occupiedSlots`, `availableSlots = capacity - reservedSlots - occupiedSlots`. Client không được đặt trực tiếp các bộ đếm.
 
-Building trả thêm `imageUrl`, `description`, `floorCount` để hiển thị danh sách tòa và tầng. Dữ liệu mẫu có 3 tòa, 54 phòng, 6 phòng mỗi tầng; đường dẫn ảnh là tài nguyên tĩnh cục bộ của Web UI, không phải URL Figma tạm thời.
+Building trả thêm `imageUrl`, `description`, `floorCount`, `gender` để hiển thị danh sách tòa và tầng. `Nam`/`Nữ` giới hạn toàn bộ tòa; `Tất cả` cho phép cả hai giới nhưng từng phòng phải được gán riêng cho Nam hoặc Nữ. Dữ liệu mẫu: tòa A dành cho Nam, tòa B dành cho Nữ, tòa C dành cho cả hai (phòng được chia theo giới tính); tổng cộng 3 tòa, 54 phòng, 6 phòng mỗi tầng. Đường dẫn ảnh là tài nguyên tĩnh cục bộ của Web UI, không phải URL Figma tạm thời.
 
 HoldRequest gồm `studentId`, `requestId` và tùy chọn `expiresAt`, `registrationId`. Ba API thay đổi reservation yêu cầu `X-Service-Key` khớp secret server; JWT người dùng không thay thế khóa nội bộ. Không đưa khóa này vào trình duyệt hay Collection công khai. Registration là bên gọi các API này sau khi kiểm tra quyền và trạng thái hồ sơ.
 
@@ -62,7 +62,7 @@ HoldRequest gồm `studentId`, `requestId` và tùy chọn `expiresAt`, `registr
 | PUT `/api/registrations/{id}/approve` | Quản trị viên | Body `{reason?}` tùy chọn → 200 APPROVED; chỉ từ PENDING, chưa giữ chỗ |
 | PUT `/api/registrations/{id}/reject` | Quản trị viên | Body `{reason}` bắt buộc → 200 REJECTED; chỉ từ PENDING |
 | PUT `/api/registrations/{id}/cancel` | Chủ hồ sơ / quản trị viên | 200 CANCELLED; chỉ từ PENDING |
-| PUT hoặc POST `/api/registrations/{id}/select-room` | STUDENT là chủ hồ sơ | `{roomId}` → 200 ROOM_HELD; chỉ sau APPROVED, bắt buộc Idempotency-Key |
+| PUT hoặc POST `/api/registrations/{id}/select-room` | STUDENT là chủ hồ sơ | `{roomId}` → 200 ROOM_HELD; chỉ sau APPROVED, bắt buộc Idempotency-Key; 409 nếu tòa/phòng không dành cho giới tính hồ sơ |
 | PUT `/api/registrations/{id}/confirm-room` | Chủ hồ sơ / quản trị viên | 200 ALLOCATED; yêu cầu giữ chỗ còn hiệu lực |
 | POST `/api/registrations/reconcile` | Quản trị viên | Đối soát journal và trạng thái reservation, trả các kết quả xử lý |
 

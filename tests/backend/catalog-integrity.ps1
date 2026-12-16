@@ -22,6 +22,7 @@ try {
     $journal = @(Get-Content (Join-Path $root 'data/seed/registration/journal.json') -Raw | ConvertFrom-Json)
 
     Assert-That ($students.Count -eq 200) 'Catalog contains exactly 200 synthetic students'
+    Assert-That (@($students | Where-Object gender -eq 'Nam').Count -eq 100 -and @($students | Where-Object gender -eq 'Nữ').Count -eq 100) 'Catalog keeps exactly 100 male and 100 female students'
     Assert-That (@($students.studentId | Select-Object -Unique).Count -eq 200) 'Student IDs are unique'
     Assert-That (@($students.studentCode | Select-Object -Unique).Count -eq 200) 'Student codes are unique'
     Assert-That (@($students | Where-Object { [string]::IsNullOrWhiteSpace($_.fullName) -or [string]::IsNullOrWhiteSpace($_.email) }).Count -eq 0) 'Every student seed has a name and email'
@@ -36,6 +37,7 @@ try {
     Assert-That (@($buildings.imageUrl | Select-Object -Unique).Count -eq 3) 'Each building uses a distinct cover image'
     Assert-That (@($buildings | Where-Object { $relative=$_.imageUrl.TrimStart('/').Replace('/',[IO.Path]::DirectorySeparatorChar); -not (Test-Path (Join-Path $root (Join-Path 'web' $relative))) }).Count -eq 0) 'All building image paths exist in the web assets'
     Assert-That ($rooms.Count -eq 54) 'Catalog contains 54 rooms'
+    Assert-That (@($rooms | Where-Object gender -eq 'Nam').Count -eq 27 -and @($rooms | Where-Object gender -eq 'Nữ').Count -eq 27) 'Room areas are split evenly between male and female students'
     Assert-That (@($rooms.roomId | Select-Object -Unique).Count -eq 54) 'Room IDs are unique'
     Assert-That (@($rooms.roomCode | Select-Object -Unique).Count -eq 54) 'Room codes are unique'
     Assert-That (@($rooms.imageUrl | Select-Object -Unique).Count -eq 54) 'Every room points to a distinct illustration'
@@ -45,17 +47,37 @@ try {
     foreach ($building in $buildings) {
         $buildingRooms = @($rooms | Where-Object buildingId -eq $building.buildingId)
         Assert-That ($buildingRooms.Count -eq 18) "$($building.buildingId) has exactly 18 rooms"
+        if ($building.gender -in @('Nam','Nữ')) {
+            Assert-That (@($buildingRooms | Where-Object gender -ne $building.gender).Count -eq 0) "$($building.BuildingId) rooms match its exclusive gender area"
+        } else {
+            Assert-That ($building.gender -eq 'Tất cả' -and @($buildingRooms | Where-Object gender -eq 'Nam').Count -eq 9 -and @($buildingRooms | Where-Object gender -eq 'Nữ').Count -eq 9) "$($building.BuildingId) separates nine rooms for each gender"
+        }
         $floorGroups = @($buildingRooms | Group-Object floorNumber)
         Assert-That ($floorGroups.Count -eq 3 -and @($floorGroups | Where-Object Count -ne 6).Count -eq 0) "$($building.buildingId) has three floors with six rooms each"
     }
+    Assert-That (($buildings | Where-Object buildingId -eq 'BLD-A').gender -eq 'Nam' -and ($buildings | Where-Object buildingId -eq 'BLD-B').gender -eq 'Nữ' -and ($buildings | Where-Object buildingId -eq 'BLD-C').gender -eq 'Tất cả') 'Buildings A and B are gender-exclusive while C allows both genders with room separation'
 
     Assert-That ($reservations.Count -eq 12) 'Initial residence data has 12 reservations'
     Assert-That (@($reservations | Where-Object status -ne 'CONFIRMED').Count -eq 0) 'Initial reservations are confirmed'
     Assert-That (@($reservations.reservationId | Select-Object -Unique).Count -eq 12) 'Reservation IDs are unique'
     Assert-That (@($reservations | Where-Object { $_.roomId -notin $rooms.roomId -or $_.studentId -notin $students.studentId }).Count -eq 0) 'Reservations reference seeded rooms and students'
+    $reservationGendersMatch = $true
+    foreach ($reservation in $reservations) {
+        $student = $students | Where-Object studentId -eq $reservation.studentId
+        $room = $rooms | Where-Object roomId -eq $reservation.roomId
+        if ($student.gender -ne $room.gender) { $reservationGendersMatch = $false }
+    }
+    Assert-That $reservationGendersMatch 'Every seeded reservation uses a room area matching its student gender'
     Assert-That ($registrations.Count -eq 12) 'Initial residence data has 12 allocated registrations'
     Assert-That (@($registrations | Where-Object status -ne 'ALLOCATED').Count -eq 0) 'Initial registrations are allocated'
     Assert-That (@($registrations | Where-Object { $_.studentId -notin $students.studentId -or $_.roomId -notin $rooms.roomId }).Count -eq 0) 'Registrations reference seeded students and rooms'
+    $registrationGendersMatch = $true
+    foreach ($registration in $registrations) {
+        $student = $students | Where-Object studentId -eq $registration.studentId
+        $room = $rooms | Where-Object roomId -eq $registration.roomId
+        if ($student.gender -ne $room.gender) { $registrationGendersMatch = $false }
+    }
+    Assert-That $registrationGendersMatch 'Every allocated sample registration uses a room area matching its student gender'
     $linksValid = $true
     foreach ($registration in $registrations) {
         $linked = @($reservations | Where-Object requestId -eq $registration.reservationRequestId)
@@ -75,7 +97,7 @@ try {
         $occupied = @($reservations | Where-Object { $_.roomId -eq $room.roomId -and $_.status -eq 'CONFIRMED' }).Count
         Assert-That ($room.occupiedSlots -eq $occupied -and $room.reservedSlots -eq 0 -and $room.availableSlots -eq ($room.capacity-$occupied) -and $occupied -le $room.capacity) "Room $($room.roomCode) slot counters match confirmed reservations"
     }
-    Assert-That (@($rooms | Where-Object availableSlots -eq 0).Count -eq 3) 'Exactly three seeded rooms are full'
+    Assert-That (@($rooms | Where-Object occupiedSlots -gt 0).Count -eq 6) 'The 12 seeded residents are assigned to six gender-specific rooms'
     $commonStore = Get-Content (Join-Path $root 'services/Common/Common.cs') -Raw
     Assert-That ($commonStore.Contains('MySqlStore<T>') -and -not $commonStore.Contains('File.ReadAllText') -and -not $commonStore.Contains('File.WriteAllText')) 'Service persistence has no JSON-file runtime fallback'
     Assert-That ((Get-Content (Join-Path $root 'scripts/start.ps1') -Raw).Contains('MySQL là bắt buộc')) 'Default launcher refuses to start without MySQL configuration'

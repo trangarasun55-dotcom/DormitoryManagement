@@ -107,6 +107,7 @@ try {
     Assert-Status $workflowAdminLogin 200 'administrator workflow login'
     $studentHeaders = @{ Authorization = 'Bearer ' + $studentLogin.Body.token }
     $workflowAdminHeaders = @{ Authorization = 'Bearer ' + $workflowAdminLogin.Body.token }
+    $internalHeaders = @{ 'X-Service-Key' = $environmentValues.DORM_SERVICE_SECRET }
     $adminLogin = Invoke-Api POST 'http://localhost:5101/api/auth/login' @{} @{ username = 'admin01'; password = 'admin123' }
     Assert-Status $adminLogin 200 'admin login'
     $adminHeaders = @{ Authorization = 'Bearer ' + $adminLogin.Body.token }
@@ -115,10 +116,12 @@ try {
         Assert-Status (Invoke-Api GET $endpoint $studentHeaders $null) 403 "student cannot list operational data $endpoint"
         Assert-Status (Invoke-Api GET $endpoint $adminHeaders $null) 200 "administrator can list operational data $endpoint"
     }
-    foreach($roomCode in @('A206','B204','C202')) {
-        $initialFullRoom=Invoke-Api GET "http://localhost:5102/api/rooms/ROOM-$roomCode" @{} $null
-        Assert-Invariant ($initialFullRoom.Status -eq 200 -and $initialFullRoom.Body.availableSlots -eq 0 -and $initialFullRoom.Body.occupiedSlots -eq $initialFullRoom.Body.capacity) "submitted initial room $roomCode is full through MySQL-backed reservations"
+    foreach($area in @(@{room='A101';gender='Nam'},@{room='A102';gender='Nam'},@{room='A201';gender='Nam'},@{room='A202';gender='Nam'},@{room='B101';gender='Nữ'},@{room='B102';gender='Nữ'},@{room='B201';gender='Nữ'},@{room='B202';gender='Nữ'},@{room='C201';gender='Nam'},@{room='C204';gender='Nữ'})) {
+        $room=Invoke-Api GET "http://localhost:5102/api/rooms/ROOM-$($area.room)" @{} $null
+        Assert-Invariant ($room.Status -eq 200 -and $room.Body.gender -eq $area.gender) "room $($area.room) is assigned to its designated gender area"
     }
+    $buildingAreas=Invoke-Api GET 'http://localhost:5102/api/buildings' @{} $null
+    Assert-Invariant ($buildingAreas.Status -eq 200 -and ($buildingAreas.Body | Where-Object buildingId -eq 'BLD-A').gender -eq 'Nam' -and ($buildingAreas.Body | Where-Object buildingId -eq 'BLD-B').gender -eq 'Nữ' -and ($buildingAreas.Body | Where-Object buildingId -eq 'BLD-C').gender -eq 'Tất cả') 'building areas restrict A to men, B to women and permit both in C'
     $initialResidences=Invoke-Api GET 'http://localhost:5102/api/reservations' $adminHeaders $null
     Assert-Invariant (@($initialResidences.Body | Where-Object status -eq 'CONFIRMED').Count -eq 12) 'MySQL-backed initial occupancy contains 12 confirmed reservations in the real API'
 
@@ -161,6 +164,12 @@ try {
 
     $directHold = Invoke-Api POST 'http://localhost:5102/api/rooms/ROOM-A101/reserve' $studentHeaders @{ studentId = 'SV001'; requestId = 'BYPASS-CHECK' }
     Assert-Status $directHold 401 'direct room hold bypass'
+    $missingGenderHold = Invoke-Api POST 'http://localhost:5102/api/rooms/ROOM-A101/reserve' $internalHeaders @{ studentId = 'SV001'; requestId = 'MISSING-GENDER' }
+    Assert-Status $missingGenderHold 409 'internal room hold requires verified gender'
+    Assert-Invariant ($missingGenderHold.Body.code -eq 'STUDENT_GENDER_REQUIRED') 'room hold rejects missing student gender'
+    $wrongGenderHold = Invoke-Api POST 'http://localhost:5102/api/rooms/ROOM-A101/reserve' $internalHeaders @{ studentId = 'SV001'; requestId = 'WRONG-GENDER'; gender = 'Nữ' }
+    Assert-Status $wrongGenderHold 409 'internal room hold rejects mismatched gender'
+    Assert-Invariant ($wrongGenderHold.Body.code -eq 'GENDER_MISMATCH') 'room hold rejects gender that does not match the room'
     $beforeRoom = (Invoke-Api GET 'http://localhost:5102/api/rooms/ROOM-A101' @{} $null).Body
 
     $createHeaders = $studentHeaders.Clone(); $createHeaders['Idempotency-Key'] = 'create-profile-first-001'
@@ -225,6 +234,10 @@ try {
     $approved = Invoke-Api PUT "$base/$id/approve" $workflowAdminHeaders @{reason=$approvalNote}
     Assert-Status $approved 200 'approve'
     if ($approved.Body.status -ne 'APPROVED' -or $null -ne $approved.Body.roomId) { throw 'Approval must not allocate or reserve a room' }
+    $maleWrongAreaHeaders = $studentHeaders.Clone(); $maleWrongAreaHeaders['Idempotency-Key'] = 'male-wrong-area'
+    $maleWrongArea = Invoke-Api PUT "$base/$id/select-room" $maleWrongAreaHeaders @{ roomId = 'ROOM-B102' }
+    Assert-Status $maleWrongArea 409 'male student cannot select a female room area'
+    Assert-Invariant ($maleWrongArea.Body.code -eq 'GENDER_MISMATCH') 'male room selection identifies the gender-area mismatch'
     $reviewHistory=Invoke-Api GET "$base/$id/history" $studentHeaders $null
     Assert-Status $reviewHistory 200 'owning student reads approval history'
     $savedReview=@($reviewHistory.Body | Where-Object newStatus -eq 'APPROVED')
@@ -237,6 +250,13 @@ try {
     if ($held.Body.status -ne 'ROOM_HELD' -or -not $held.Body.reservationRequestId) { throw 'Selection must create ROOM_HELD with reservationRequestId' }
     $heldRoom = (Invoke-Api GET 'http://localhost:5102/api/rooms/ROOM-A101' @{} $null).Body
     if ($heldRoom.reservedSlots -ne 1 -or $heldRoom.occupiedSlots -ne 0) { throw 'Selected room must be held, not occupied' }
+    $occupiedAreaChange = Invoke-Api PUT 'http://localhost:5102/api/rooms/ROOM-A101' $workflowAdminHeaders @{
+        roomCode=$heldRoom.roomCode;buildingId=$heldRoom.buildingId;floorNumber=$heldRoom.floorNumber
+        roomType=$heldRoom.roomType;capacity=$heldRoom.capacity;price=$heldRoom.price;status=$heldRoom.status
+        gender='Nữ'
+    }
+    Assert-Status $occupiedAreaChange 409 'cannot assign a female room to the male-only building A'
+    Assert-Invariant ($occupiedAreaChange.Body.code -eq 'BUILDING_GENDER_MISMATCH') 'room assignment cannot override its building gender'
     $durableHold = Invoke-Api GET "http://localhost:5102/api/reservations/$($held.Body.reservationRequestId)" $studentHeaders $null
     Assert-Status $durableHold 200 'remote hold after journal marker failure'
     if ($durableHold.Body.status -ne 'HELD') { throw 'Final saga-marker failure compensated a committed room selection' }
@@ -254,7 +274,7 @@ try {
     $replayedSelect = Invoke-Api PUT "$base/$id/select-room" $selectHeaders @{ roomId = 'ROOM-A101' }
     Assert-Status $replayedSelect 200 'same select key replay'
     if ($replayedSelect.Body.reservationRequestId -ne $held.Body.reservationRequestId) { throw 'Room selection replay created a duplicate hold' }
-    $changedSelect = Invoke-Api PUT "$base/$id/select-room" $selectHeaders @{ roomId = 'ROOM-A102' }
+    $changedSelect = Invoke-Api PUT "$base/$id/select-room" $selectHeaders @{ roomId = 'ROOM-B102' }
     Assert-Status $changedSelect 409 'same select key conflicting body'
     $cancelHeld = Invoke-Api PUT "$base/$id/cancel" $studentHeaders $null
     Assert-Status $cancelHeld 409 'cancel held registration'
@@ -326,13 +346,17 @@ try {
     Assert-Status $faultRegistration 201 'fault demonstration create'
     $faultId = $faultRegistration.Body.registrationId
     Assert-Status (Invoke-Api PUT "$base/$faultId/approve" $workflowAdminHeaders $null) 200 'fault demonstration approve'
+    $femaleWrongAreaHeaders = $secondStudentHeaders.Clone(); $femaleWrongAreaHeaders['Idempotency-Key'] = 'female-wrong-area'
+    $femaleWrongArea = Invoke-Api PUT "$base/$faultId/select-room" $femaleWrongAreaHeaders @{ roomId = 'ROOM-A101' }
+    Assert-Status $femaleWrongArea 409 'female student cannot select a male room area'
+    Assert-Invariant ($femaleWrongArea.Body.code -eq 'GENDER_MISMATCH') 'female room selection identifies the gender-area mismatch'
 
     $saveFailureHeaders = $secondStudentHeaders.Clone()
     $saveFailureHeaders['Idempotency-Key'] = 'select-save-failure'
     $saveFailureHeaders['X-Test-Registration-Save-Failure'] = 'true'
-    $saveFailure = Invoke-Api PUT "$base/$faultId/select-room" $saveFailureHeaders @{ roomId = 'ROOM-A102' }
+    $saveFailure = Invoke-Api PUT "$base/$faultId/select-room" $saveFailureHeaders @{ roomId = 'ROOM-B102' }
     Assert-Status $saveFailure 500 'injected registration persistence failure'
-    $afterCompensation = (Invoke-Api GET 'http://localhost:5102/api/rooms/ROOM-A102' @{} $null).Body
+    $afterCompensation = (Invoke-Api GET 'http://localhost:5102/api/rooms/ROOM-B102' @{} $null).Body
     if ($afterCompensation.reservedSlots -ne 0 -or $afterCompensation.occupiedSlots -ne 0) { throw 'Compensation did not release the remote hold' }
     $registrationAfterCompensation = (Invoke-Api GET "$base/$faultId" $secondStudentHeaders $null).Body
     if ($registrationAfterCompensation.status -ne 'APPROVED') { throw 'Compensation did not preserve room selection eligibility' }
@@ -340,39 +364,38 @@ try {
     $slowHeaders = $secondStudentHeaders.Clone()
     $slowHeaders['Idempotency-Key'] = 'select-slow-response'
     $slowHeaders['X-Test-Reserve-Delay-Ms'] = '7000'
-    $slowResponse = Invoke-Api PUT "$base/$faultId/select-room" $slowHeaders @{ roomId = 'ROOM-A102' }
+    $slowResponse = Invoke-Api PUT "$base/$faultId/select-room" $slowHeaders @{ roomId = 'ROOM-B102' }
     Assert-Status $slowResponse 504 'slow committed reserve response'
     if ($slowResponse.Body.code -ne 'HOLD_OUTCOME_UNKNOWN') { throw 'Timeout did not identify an ambiguous outcome' }
     Assert-Status (Invoke-Api POST "$base/reconcile" $workflowAdminHeaders $null) 200 'timeout reconciliation'
     $recovered = (Invoke-Api GET "$base/$faultId" $secondStudentHeaders $null).Body
     if ($recovered.status -ne 'ROOM_HELD' -or -not $recovered.reservationRequestId) { throw 'Reconciliation did not recover the committed hold' }
     $slowReplayHeaders = $secondStudentHeaders.Clone(); $slowReplayHeaders['Idempotency-Key'] = 'select-slow-response'
-    $recoveredReplay = Invoke-Api PUT "$base/$faultId/select-room" $slowReplayHeaders @{ roomId = 'ROOM-A102' }
+    $recoveredReplay = Invoke-Api PUT "$base/$faultId/select-room" $slowReplayHeaders @{ roomId = 'ROOM-B102' }
     Assert-Status $recoveredReplay 200 'timeout key replay'
     if ($recoveredReplay.Body.reservationRequestId -ne $recovered.reservationRequestId) { throw 'Timeout retry created a different hold' }
-    $afterSlow = (Invoke-Api GET 'http://localhost:5102/api/rooms/ROOM-A102' @{} $null).Body
+    $afterSlow = (Invoke-Api GET 'http://localhost:5102/api/rooms/ROOM-B102' @{} $null).Body
     if ($afterSlow.reservedSlots -ne 1) { throw 'Timeout reconciliation duplicated room slots' }
 
     # Release only through backend credentials to set up the expiry demonstration.
-    $internalHeaders = @{ 'X-Service-Key' = $environmentValues.DORM_SERVICE_SECRET }
-    Assert-Status (Invoke-Api POST 'http://localhost:5102/api/rooms/ROOM-A102/release' $internalHeaders @{ studentId = 'SV002'; requestId = $recovered.reservationRequestId }) 200 'test setup release'
+    Assert-Status (Invoke-Api POST 'http://localhost:5102/api/rooms/ROOM-B102/release' $internalHeaders @{ studentId = 'SV002'; requestId = $recovered.reservationRequestId }) 200 'test setup release'
     Assert-Status (Invoke-Api POST "$base/reconcile" $workflowAdminHeaders $null) 200 'released hold reconciliation'
     $expiryHeaders = $secondStudentHeaders.Clone()
     $expiryHeaders['Idempotency-Key'] = 'select-short-expiry'
     $expiryHeaders['X-Test-Hold-Seconds'] = '1'
-    Assert-Status (Invoke-Api PUT "$base/$faultId/select-room" $expiryHeaders @{ roomId = 'ROOM-A102' }) 200 'short hold selection'
+    Assert-Status (Invoke-Api PUT "$base/$faultId/select-room" $expiryHeaders @{ roomId = 'ROOM-B102' }) 200 'short hold selection'
     Start-Sleep -Milliseconds 1250
     Assert-Status (Invoke-Api POST "$base/reconcile" $workflowAdminHeaders $null) 200 'expired hold reconciliation'
     $afterExpiry = (Invoke-Api GET "$base/$faultId" $secondStudentHeaders $null).Body
     if ($afterExpiry.status -ne 'APPROVED' -or $null -ne $afterExpiry.roomId) { throw 'Expired hold did not reopen room selection' }
 
-    $oneSlot = Invoke-Api POST 'http://localhost:5102/api/rooms' $workflowAdminHeaders @{ roomCode = 'RACE-ONE'; buildingId = 'BLD-A'; floorNumber = 1; roomType = '1 person'; capacity = 1; price = 500000; status = 'ACTIVE' }
+    $oneSlot = Invoke-Api POST 'http://localhost:5102/api/rooms' $workflowAdminHeaders @{ roomCode = 'RACE-ONE'; buildingId = 'BLD-A'; floorNumber = 1; roomType = '1 person'; capacity = 1; price = 500000; status = 'ACTIVE'; gender='Nam' }
     Assert-Status $oneSlot 201 'one slot race room'
     $raceTasks = @()
     foreach ($number in @(1, 2)) {
         $raceRequest = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::Post, "http://localhost:5102/api/rooms/$($oneSlot.Body.roomId)/reserve")
         [void]$raceRequest.Headers.TryAddWithoutValidation('X-Service-Key', $environmentValues.DORM_SERVICE_SECRET)
-        $raceJson = @{ studentId = "RACE-$number"; requestId = "RACE-REQUEST-$number" } | ConvertTo-Json -Compress
+        $raceJson = @{ studentId = "RACE-$number"; requestId = "RACE-REQUEST-$number"; gender = 'Nam' } | ConvertTo-Json -Compress
         $raceRequest.Content = [System.Net.Http.StringContent]::new($raceJson, [System.Text.Encoding]::UTF8, 'application/json')
         $raceTasks += $client.SendAsync($raceRequest)
     }

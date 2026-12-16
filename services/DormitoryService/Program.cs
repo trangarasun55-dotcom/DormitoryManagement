@@ -16,10 +16,27 @@ var gate = new object();
 var rooms = roomStore.Load();
 var reservations = reservationStore.Load();
 var buildings = buildingStore.Load();
+var seededBuildings = SeedCatalog.Read<Building>(typeof(Room).Assembly, "DormitoryService.Seed.buildings.json");
 if(reservations.Count==0)
 {
     reservations=SeedCatalog.Read<Reservation>(typeof(Room).Assembly,"DormitoryService.Seed.reservations.json");
     reservationStore.Save(reservations);
+}
+else
+{
+    var seededReservations = SeedCatalog.Read<Reservation>(typeof(Room).Assembly, "DormitoryService.Seed.reservations.json");
+    var legacySharedRooms = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "ROOM-A206", "ROOM-B204", "ROOM-C202" };
+    var movedReservations = false;
+    for (var index = 0; index < reservations.Count; index++)
+    {
+        var current = reservations[index];
+        var seed = seededReservations.FirstOrDefault(item => item.ReservationId == current.ReservationId
+            && item.RequestId == current.RequestId && item.StudentId == current.StudentId);
+        if (seed is null || !legacySharedRooms.Contains(current.RoomId) || current.RoomId == seed.RoomId) continue;
+        reservations[index] = current with { RoomId = seed.RoomId };
+        movedReservations = true;
+    }
+    if (movedReservations) reservationStore.Save(reservations);
 }
 
 // Upgrade the earlier three-room demonstration without resetting reservations,
@@ -42,33 +59,39 @@ foreach (var seed in SeedCatalog.Read<Room>(typeof(Room).Assembly, "DormitorySer
     var obsoleteGeneratedDescription = (previousSeedDescription || previousCatalogDescription || new[] { "vườn cây", "sân nội khu", "khu học tập", "lối dạo bộ", "sân trường", "khu thể thao" }
         .Any(view => old.Description == $"Phòng {old.RoomCode} có cửa sổ hướng {view}, khu học tập và giường tầng gọn gàng.")
         ) && !string.IsNullOrWhiteSpace(seed.Description) && old.Description != seed.Description;
+    var buildingGender = seededBuildings.FirstOrDefault(building => building.BuildingId.Equals(seed.BuildingId, StringComparison.OrdinalIgnoreCase))?.Gender;
+    var roomGender = buildingGender is "Nam" or "Nữ" ? buildingGender : string.IsNullOrWhiteSpace(old.Gender) ? seed.Gender : old.Gender;
     if (string.IsNullOrWhiteSpace(old.ImageUrl) || string.IsNullOrWhiteSpace(old.Description)
-        || obsoleteGeneratedDescription || old.AreaSqm is null || old.Amenities is not { Length: > 0 })
+        || obsoleteGeneratedDescription || old.AreaSqm is null || old.Amenities is not { Length: > 0 }
+        || old.Gender != roomGender)
     {
         rooms[index] = old with
         {
             ImageUrl = string.IsNullOrWhiteSpace(old.ImageUrl) ? seed.ImageUrl : old.ImageUrl,
             Description = string.IsNullOrWhiteSpace(old.Description) || obsoleteGeneratedDescription ? seed.Description : old.Description,
             AreaSqm = old.AreaSqm ?? seed.AreaSqm,
-            Amenities = old.Amenities is { Length: > 0 } ? old.Amenities : seed.Amenities
+            Amenities = old.Amenities is { Length: > 0 } ? old.Amenities : seed.Amenities,
+            Gender = roomGender
         };
         catalogChanged = true;
     }
 }
 if (catalogChanged) roomStore.Save(rooms);
 catalogChanged = false;
-foreach (var seed in SeedCatalog.Read<Building>(typeof(Building).Assembly, "DormitoryService.Seed.buildings.json"))
+foreach (var seed in seededBuildings)
 {
     var index = buildings.FindIndex(building => building.BuildingId.Equals(seed.BuildingId, StringComparison.OrdinalIgnoreCase));
     if (index < 0) { buildings.Add(seed); catalogChanged = true; continue; }
     var old = buildings[index];
-    if (string.IsNullOrWhiteSpace(old.ImageUrl) || string.IsNullOrWhiteSpace(old.Description) || old.FloorCount is null)
+    if (string.IsNullOrWhiteSpace(old.ImageUrl) || string.IsNullOrWhiteSpace(old.Description) || old.FloorCount is null
+        || string.IsNullOrWhiteSpace(old.Gender))
     {
         buildings[index] = old with
         {
             ImageUrl = string.IsNullOrWhiteSpace(old.ImageUrl) ? seed.ImageUrl : old.ImageUrl,
             Description = string.IsNullOrWhiteSpace(old.Description) ? seed.Description : old.Description,
-            FloorCount = old.FloorCount ?? seed.FloorCount
+            FloorCount = old.FloorCount ?? seed.FloorCount,
+            Gender = string.IsNullOrWhiteSpace(old.Gender) ? seed.Gender : old.Gender
         };
         catalogChanged = true;
     }
@@ -100,6 +123,8 @@ app.MapPost("/api/buildings", (Building building, HttpContext context) =>
     {
         if (string.IsNullOrWhiteSpace(building.BuildingId) || string.IsNullOrWhiteSpace(building.BuildingName))
             return ApiResults.Error(400, "VALIDATION_ERROR", "Mã tòa và tên tòa là bắt buộc");
+        if (!IsBuildingGender(building.Gender))
+            return ApiResults.Error(400, "INVALID_BUILDING_GENDER", "Khu giới tính của tòa phải là Nam, Nữ hoặc Tất cả");
         if (buildings.Any(x => x.BuildingId.Equals(building.BuildingId, StringComparison.OrdinalIgnoreCase)))
             return ApiResults.Error(409, "BUILDING_EXISTS", "Mã tòa đã tồn tại");
         buildings.Add(building);
@@ -129,10 +154,12 @@ app.MapPost("/api/rooms", (RoomWrite request, HttpContext context) =>
             return ApiResults.Error(409, "DUPLICATE_ROOM", "Mã phòng đã tồn tại");
         var building = FindBuilding(request);
         if (building is null) return ApiResults.Error(400, "BUILDING_NOT_FOUND", "Không tìm thấy tòa nhà");
+        var genderError = ResolveRoomGender(building, request.Gender, out var roomGender);
+        if (genderError is not null) return genderError;
         var room = new Room("ROOM-" + Guid.NewGuid().ToString("N")[..8].ToUpperInvariant(), request.RoomCode,
             building.BuildingId, building.BuildingName, request.FloorNumber, request.RoomType, request.Capacity, 0, 0,
             request.Price, request.Status ?? "ACTIVE", DateTime.UtcNow, DateTime.UtcNow,
-            request.ImageUrl, request.Description, request.AreaSqm, request.Amenities);
+            request.ImageUrl, request.Description, request.AreaSqm, request.Amenities, roomGender);
         rooms.Add(room);
         try { roomStore.Save(rooms); }
         catch { rooms.Remove(room); throw; }
@@ -154,11 +181,16 @@ app.MapPut("/api/rooms/{id}", (string id, RoomWrite request, HttpContext context
             return ApiResults.Error(409, "DUPLICATE_ROOM", "Mã phòng đã tồn tại");
         var building = FindBuilding(request);
         if (building is null) return ApiResults.Error(400, "BUILDING_NOT_FOUND", "Không tìm thấy tòa nhà");
+        var genderError = ResolveRoomGender(building, request.Gender, out var roomGender);
+        if (genderError is not null) return genderError;
+        if (!string.Equals(old.Gender, roomGender, StringComparison.OrdinalIgnoreCase)
+            && old.ReservedSlots + old.OccupiedSlots > 0)
+            return ApiResults.Error(409, "GENDER_CHANGE_WITH_OCCUPANTS", "Không thể đổi khu giới tính khi phòng đang có người ở hoặc được giữ");
         rooms[index] = old with { RoomCode = request.RoomCode, BuildingId = building.BuildingId, BuildingName = building.BuildingName,
             FloorNumber = request.FloorNumber, RoomType = request.RoomType, Capacity = request.Capacity,
             Price = request.Price, Status = request.Status ?? old.Status, UpdatedAt = DateTime.UtcNow,
             ImageUrl = request.ImageUrl ?? old.ImageUrl, Description = request.Description ?? old.Description,
-            AreaSqm = request.AreaSqm ?? old.AreaSqm, Amenities = request.Amenities ?? old.Amenities };
+            AreaSqm = request.AreaSqm ?? old.AreaSqm, Amenities = request.Amenities ?? old.Amenities, Gender = roomGender };
         try { roomStore.Save(rooms); }
         catch { rooms[index] = old; throw; }
         return Results.Ok(rooms[index]);
@@ -183,6 +215,8 @@ IResult Reserve(string id, HoldRequest request, HttpContext context)
     if (!ServiceAuth.IsInternal(context)) return ApiResults.Unauthorized();
     if (string.IsNullOrWhiteSpace(request.RequestId) || string.IsNullOrWhiteSpace(request.StudentId))
         return ApiResults.Error(400, "VALIDATION_ERROR", "StudentId và RequestId là bắt buộc");
+    if (request.Gender is not ("Nam" or "Nữ"))
+        return ApiResults.Error(409, "STUDENT_GENDER_REQUIRED", "Cần xác minh giới tính Nam hoặc Nữ trước khi giữ phòng");
     lock (gate)
     {
         ExpireHolds();
@@ -190,12 +224,20 @@ IResult Reserve(string id, HoldRequest request, HttpContext context)
         if (prior is not null)
         {
             if (prior.RoomId.Equals(id, StringComparison.OrdinalIgnoreCase) && prior.StudentId.Equals(request.StudentId, StringComparison.OrdinalIgnoreCase) && prior.Status is "HELD" or "CONFIRMED")
+            {
+                var priorRoom = FindRoom(id);
+                if (priorRoom is null) return ApiResults.Error(404, "ROOM_NOT_FOUND", "Không tìm thấy phòng");
+                if (!string.Equals(priorRoom.Gender, request.Gender, StringComparison.OrdinalIgnoreCase))
+                    return ApiResults.Error(409, "GENDER_MISMATCH", "Khu vực phòng không phù hợp với giới tính sinh viên");
                 return Results.Ok(prior);
+            }
             return ApiResults.Error(409, "REQUEST_ID_CONFLICT", "RequestId đã được dùng với nội dung khác");
         }
         var room = FindRoom(id);
         if (room is null) return ApiResults.Error(404, "ROOM_NOT_FOUND", "Không tìm thấy phòng");
         if (room.Status != "ACTIVE") return ApiResults.Error(409, "ROOM_INACTIVE", "Phòng không nhận đăng ký");
+        if (!string.Equals(room.Gender, request.Gender, StringComparison.OrdinalIgnoreCase))
+            return ApiResults.Error(409, "GENDER_MISMATCH", "Khu vực phòng không phù hợp với giới tính sinh viên");
         if (room.AvailableSlots < 1) return ApiResults.Error(409, "ROOM_FULL", "Phòng đã hết chỗ");
         var expiresAt = request.ExpiresAt ?? DateTime.UtcNow.AddHours(24);
         if (expiresAt <= DateTime.UtcNow || expiresAt > DateTime.UtcNow.AddDays(2))
@@ -261,6 +303,7 @@ Room? FindRoom(string id) => rooms.FirstOrDefault(room => room.RoomId.Equals(id,
 
 bool ValidRoomWrite(RoomWrite request) => !string.IsNullOrWhiteSpace(request.RoomCode) && !string.IsNullOrWhiteSpace(request.RoomType)
     && (!string.IsNullOrWhiteSpace(request.BuildingId) || !string.IsNullOrWhiteSpace(request.BuildingName))
+    && (request.Gender is null or "Nam" or "Nữ")
     && request.FloorNumber >= 0 && request.Capacity > 0 && request.Price >= 0
     && (request.AreaSqm is null || request.AreaSqm > 0)
     && (request.ImageUrl is null || request.ImageUrl.StartsWith("/assets/", StringComparison.Ordinal)
@@ -270,6 +313,26 @@ bool ValidRoomWrite(RoomWrite request) => !string.IsNullOrWhiteSpace(request.Roo
 Building? FindBuilding(RoomWrite request) => buildings.FirstOrDefault(item =>
     (!string.IsNullOrWhiteSpace(request.BuildingId) && item.BuildingId.Equals(request.BuildingId, StringComparison.OrdinalIgnoreCase))
     || (!string.IsNullOrWhiteSpace(request.BuildingName) && item.BuildingName.Equals(request.BuildingName, StringComparison.OrdinalIgnoreCase)));
+
+bool IsBuildingGender(string? gender) => gender is "Nam" or "Nữ" or "Tất cả";
+
+IResult? ResolveRoomGender(Building building, string? requestedGender, out string roomGender)
+{
+    roomGender = "";
+    if (building.Gender is "Nam" or "Nữ")
+    {
+        if (requestedGender is not null && !requestedGender.Equals(building.Gender, StringComparison.OrdinalIgnoreCase))
+            return ApiResults.Error(409, "BUILDING_GENDER_MISMATCH", "Giới tính của phòng phải khớp với khu giới tính của tòa nhà");
+        roomGender = building.Gender;
+        return null;
+    }
+    if (building.Gender == "Tất cả" && (requestedGender is "Nam" or "Nữ"))
+    {
+        roomGender = requestedGender;
+        return null;
+    }
+    return ApiResults.Error(400, "ROOM_GENDER_REQUIRED", "Phòng trong tòa dùng chung cần được phân khu Nam hoặc Nữ");
+}
 
 void PersistDerivedRooms()
 {

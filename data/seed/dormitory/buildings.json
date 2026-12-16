@@ -6,7 +6,8 @@
     "status": "ACTIVE",
     "imageUrl": "/assets/buildings/toa-a.webp",
     "description": "Không gian gần khu học tập, thuận tiện di chuyển đến các giảng đường.",
-    "floorCount": 3
+    "floorCount": 3,
+    "gender": "Nam"
   },
   {
     "buildingId": "BLD-B",
@@ -15,7 +16,8 @@
     "status": "ACTIVE",
     "imageUrl": "/assets/buildings/toa-b.webp",
     "description": "Khu ở yên tĩnh, đón ánh sáng tự nhiên và nhìn ra sân nội khu.",
-    "floorCount": 3
+    "floorCount": 3,
+    "gender": "Nữ"
   },
   {
     "buildingId": "BLD-C",
@@ -24,6 +26,7 @@
     "status": "ACTIVE",
     "imageUrl": "/assets/buildings/toa-c.webp",
     "description": "Khu ở thoáng mát, gần sân sinh hoạt chung và lối đi bộ.",
-    "floorCount": 3
+    "floorCount": 3,
+    "gender": "Tất cả"
   }
 ]

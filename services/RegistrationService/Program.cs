@@ -44,6 +44,23 @@ if(regs.Count==0 && histories.Count==0 && idems.Count==0 && sagas.Count==0)
     regStore.Save(regs);
     histStore.Save(histories);
 }
+else
+{
+    var seededRegistrations = SeedCatalog.Read<Registration>(typeof(Registration).Assembly, "RegistrationService.Seed.registrations.json");
+    var legacySharedRooms = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "ROOM-A206", "ROOM-B204", "ROOM-C202" };
+    var movedRegistrations = false;
+    for (var index = 0; index < regs.Count; index++)
+    {
+        var current = regs[index];
+        var seed = seededRegistrations.FirstOrDefault(item => item.RegistrationId == current.RegistrationId
+            && item.StudentId == current.StudentId && item.ReservationRequestId == current.ReservationRequestId);
+        if (current.Status != "ALLOCATED" || current.RoomId is null || !legacySharedRooms.Contains(current.RoomId)
+            || seed?.RoomId is null || current.RoomId == seed.RoomId) continue;
+        regs[index] = current with { RoomId = seed.RoomId };
+        movedRegistrations = true;
+    }
+    if (movedRegistrations) regStore.Save(regs);
+}
 var http = app.Services.GetRequiredService<IHttpClientFactory>().CreateClient("downstream");
 
 string Base(string key) => Environment.GetEnvironmentVariable(key) ?? (key == "STUDENT_URL" ? "http://localhost:5001" : "http://localhost:5002");
@@ -331,6 +348,21 @@ app.MapMethods("/api/registrations/{id}/select-room", new[] { "POST", "PUT" }, a
     if (!eligibility.Ok) return ApiResults.Error(eligibility.Status == 404 ? 404 : 502, "STUDENT_SERVICE_ERROR", "Không thể xác minh sinh viên", r.CorrelationId);
     if (!eligibility.Body.TryGetProperty("eligible", out var eligible) || eligible.ValueKind != JsonValueKind.True)
         return ApiResults.Error(409, "STUDENT_NOT_ELIGIBLE", "Sinh viên không đủ điều kiện");
+    if (!eligibility.Body.TryGetProperty("student", out var student)
+        || !student.TryGetProperty("gender", out var studentGenderValue)
+        || studentGenderValue.ValueKind != JsonValueKind.String
+        || studentGenderValue.GetString() is not ("Nam" or "Nữ"))
+        return ApiResults.Error(409, "STUDENT_GENDER_REQUIRED", "Hồ sơ sinh viên cần có giới tính Nam hoặc Nữ");
+    var studentGender = studentGenderValue.GetString()!;
+    var roomResult = await GetJson($"{Base("DORM_URL")}/api/rooms/{Uri.EscapeDataString(req.RoomId)}", c);
+    if (!roomResult.Ok)
+        return ApiResults.Error(roomResult.Status == 404 ? 404 : 502, "ROOM_SERVICE_ERROR", "Không thể xác minh khu vực phòng", r.CorrelationId);
+    if (!roomResult.Body.TryGetProperty("gender", out var roomGenderValue)
+        || roomGenderValue.ValueKind != JsonValueKind.String
+        || roomGenderValue.GetString() is not ("Nam" or "Nữ"))
+        return ApiResults.Error(409, "ROOM_GENDER_REQUIRED", "Phòng chưa được phân khu Nam hoặc Nữ");
+    if (!string.Equals(studentGender, roomGenderValue.GetString(), StringComparison.OrdinalIgnoreCase))
+        return ApiResults.Error(409, "GENDER_MISMATCH", "Bạn chỉ có thể chọn khu vực dành cho giới tính của mình");
 
     var reservationRequestId = "HLD-" + Guid.NewGuid().ToString("N");
     var operationId = "SAGA-" + Guid.NewGuid().ToString("N");
@@ -341,7 +373,7 @@ app.MapMethods("/api/registrations/{id}/select-room", new[] { "POST", "PUT" }, a
     var holdSeconds = HoldTtlSeconds();
     if (Environment.GetEnvironmentVariable("DORM_ENABLE_TEST_FAULTS") == "true" && int.TryParse(c.Request.Headers["X-Test-Hold-Seconds"], out var testSeconds))
         holdSeconds = Math.Clamp(testSeconds, 1, 24 * 60 * 60);
-    var reserve = await SendJson(HttpMethod.Post, $"{Base("DORM_URL")}/api/rooms/{Uri.EscapeDataString(req.RoomId)}/reserve", new { studentId = r.StudentId, requestId = reservationRequestId, registrationId = r.RegistrationId, expiresAt = DateTime.UtcNow.AddSeconds(holdSeconds) }, c, true);
+    var reserve = await SendJson(HttpMethod.Post, $"{Base("DORM_URL")}/api/rooms/{Uri.EscapeDataString(req.RoomId)}/reserve", new { studentId = r.StudentId, requestId = reservationRequestId, registrationId = r.RegistrationId, expiresAt = DateTime.UtcNow.AddSeconds(holdSeconds), gender = studentGender }, c, true);
     if (!reserve.Ok)
     {
         var failed = saga with { State = reserve.Status == 504 ? "OUTCOME_UNKNOWN" : "FAILED", Error = reserve.Error, UpdatedAt = DateTime.UtcNow };

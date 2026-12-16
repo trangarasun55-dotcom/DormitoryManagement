@@ -2,7 +2,7 @@
   {
     "reservationId": "RSV-SEED-SV181",
     "requestId": "SEED-SELECT-SV181",
-    "roomId": "ROOM-A206",
+    "roomId": "ROOM-A201",
     "studentId": "SV181",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",
@@ -13,7 +13,7 @@
   {
     "reservationId": "RSV-SEED-SV182",
     "requestId": "SEED-SELECT-SV182",
-    "roomId": "ROOM-A206",
+    "roomId": "ROOM-B201",
     "studentId": "SV182",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",
@@ -24,7 +24,7 @@
   {
     "reservationId": "RSV-SEED-SV183",
     "requestId": "SEED-SELECT-SV183",
-    "roomId": "ROOM-B204",
+    "roomId": "ROOM-A201",
     "studentId": "SV183",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",
@@ -35,7 +35,7 @@
   {
     "reservationId": "RSV-SEED-SV184",
     "requestId": "SEED-SELECT-SV184",
-    "roomId": "ROOM-B204",
+    "roomId": "ROOM-B201",
     "studentId": "SV184",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",
@@ -46,7 +46,7 @@
   {
     "reservationId": "RSV-SEED-SV185",
     "requestId": "SEED-SELECT-SV185",
-    "roomId": "ROOM-B204",
+    "roomId": "ROOM-A202",
     "studentId": "SV185",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",
@@ -57,7 +57,7 @@
   {
     "reservationId": "RSV-SEED-SV186",
     "requestId": "SEED-SELECT-SV186",
-    "roomId": "ROOM-B204",
+    "roomId": "ROOM-B202",
     "studentId": "SV186",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",
@@ -68,7 +68,7 @@
   {
     "reservationId": "RSV-SEED-SV187",
     "requestId": "SEED-SELECT-SV187",
-    "roomId": "ROOM-C202",
+    "roomId": "ROOM-A202",
     "studentId": "SV187",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",
@@ -79,7 +79,7 @@
   {
     "reservationId": "RSV-SEED-SV188",
     "requestId": "SEED-SELECT-SV188",
-    "roomId": "ROOM-C202",
+    "roomId": "ROOM-B202",
     "studentId": "SV188",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",
@@ -90,7 +90,7 @@
   {
     "reservationId": "RSV-SEED-SV189",
     "requestId": "SEED-SELECT-SV189",
-    "roomId": "ROOM-C202",
+    "roomId": "ROOM-A204",
     "studentId": "SV189",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",
@@ -101,7 +101,7 @@
   {
     "reservationId": "RSV-SEED-SV190",
     "requestId": "SEED-SELECT-SV190",
-    "roomId": "ROOM-C202",
+    "roomId": "ROOM-B204",
     "studentId": "SV190",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",
@@ -112,7 +112,7 @@
   {
     "reservationId": "RSV-SEED-SV191",
     "requestId": "SEED-SELECT-SV191",
-    "roomId": "ROOM-C202",
+    "roomId": "ROOM-A204",
     "studentId": "SV191",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",
@@ -123,7 +123,7 @@
   {
     "reservationId": "RSV-SEED-SV192",
     "requestId": "SEED-SELECT-SV192",
-    "roomId": "ROOM-C202",
+    "roomId": "ROOM-B204",
     "studentId": "SV192",
     "status": "CONFIRMED",
     "createdAt": "2026-08-27T09:00:00Z",

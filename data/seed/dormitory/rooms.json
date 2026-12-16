@@ -19,7 +19,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A102",
@@ -41,7 +42,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A103",
@@ -63,7 +65,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A104",
@@ -85,7 +88,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A105",
@@ -107,7 +111,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A106",
@@ -129,7 +134,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A201",
@@ -140,7 +146,7 @@
     "roomType": "4 người",
     "capacity": 4,
     "reservedSlots": 0,
-    "occupiedSlots": 0,
+    "occupiedSlots": 2,
     "price": 800000,
     "status": "ACTIVE",
     "imageUrl": "/assets/rooms/a201.webp",
@@ -151,7 +157,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 2,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A202",
@@ -162,7 +169,7 @@
     "roomType": "6 người",
     "capacity": 6,
     "reservedSlots": 0,
-    "occupiedSlots": 0,
+    "occupiedSlots": 2,
     "price": 650000,
     "status": "ACTIVE",
     "imageUrl": "/assets/rooms/a202.webp",
@@ -173,7 +180,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 4,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A203",
@@ -195,7 +203,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A204",
@@ -206,7 +215,7 @@
     "roomType": "4 người",
     "capacity": 4,
     "reservedSlots": 0,
-    "occupiedSlots": 0,
+    "occupiedSlots": 2,
     "price": 800000,
     "status": "ACTIVE",
     "imageUrl": "/assets/rooms/a204.webp",
@@ -217,7 +226,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 2,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A205",
@@ -239,7 +249,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A206",
@@ -250,7 +261,7 @@
     "roomType": "2 người",
     "capacity": 2,
     "reservedSlots": 0,
-    "occupiedSlots": 2,
+    "occupiedSlots": 0,
     "price": 1200000,
     "status": "ACTIVE",
     "imageUrl": "/assets/rooms/a206.webp",
@@ -261,7 +272,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 0
+    "availableSlots": 2,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A301",
@@ -283,7 +295,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A302",
@@ -305,7 +318,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A303",
@@ -327,7 +341,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A304",
@@ -349,7 +364,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A305",
@@ -371,7 +387,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-A306",
@@ -393,7 +410,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-B101",
@@ -415,7 +433,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B102",
@@ -437,7 +456,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B103",
@@ -459,7 +479,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B104",
@@ -481,7 +502,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B105",
@@ -503,7 +525,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B106",
@@ -525,7 +548,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B201",
@@ -536,7 +560,7 @@
     "roomType": "2 người",
     "capacity": 2,
     "reservedSlots": 0,
-    "occupiedSlots": 0,
+    "occupiedSlots": 2,
     "price": 1200000,
     "status": "ACTIVE",
     "imageUrl": "/assets/rooms/b201.webp",
@@ -547,7 +571,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 0,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B202",
@@ -558,7 +583,7 @@
     "roomType": "6 người",
     "capacity": 6,
     "reservedSlots": 0,
-    "occupiedSlots": 0,
+    "occupiedSlots": 2,
     "price": 650000,
     "status": "ACTIVE",
     "imageUrl": "/assets/rooms/b202.webp",
@@ -569,7 +594,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 4,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B203",
@@ -591,7 +617,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B204",
@@ -602,7 +629,7 @@
     "roomType": "4 người",
     "capacity": 4,
     "reservedSlots": 0,
-    "occupiedSlots": 4,
+    "occupiedSlots": 2,
     "price": 800000,
     "status": "ACTIVE",
     "imageUrl": "/assets/rooms/b204.webp",
@@ -613,7 +640,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 0
+    "availableSlots": 2,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B205",
@@ -635,7 +663,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B206",
@@ -657,7 +686,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B301",
@@ -679,7 +709,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B302",
@@ -701,7 +732,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B303",
@@ -723,7 +755,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B304",
@@ -745,7 +778,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B305",
@@ -767,7 +801,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-B306",
@@ -789,7 +824,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-C101",
@@ -811,7 +847,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-C102",
@@ -833,7 +870,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-C103",
@@ -855,7 +893,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-C104",
@@ -877,7 +916,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-C105",
@@ -899,7 +939,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-C106",
@@ -921,7 +962,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-C201",
@@ -943,7 +985,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-C202",
@@ -954,7 +997,7 @@
     "roomType": "6 người",
     "capacity": 6,
     "reservedSlots": 0,
-    "occupiedSlots": 6,
+    "occupiedSlots": 0,
     "price": 650000,
     "status": "ACTIVE",
     "imageUrl": "/assets/rooms/c202.webp",
@@ -965,7 +1008,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 0
+    "availableSlots": 6,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-C203",
@@ -987,7 +1031,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-C204",
@@ -1009,7 +1054,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-C205",
@@ -1031,7 +1077,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-C206",
@@ -1053,7 +1100,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-C301",
@@ -1075,7 +1123,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-C302",
@@ -1097,7 +1146,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-C303",
@@ -1119,7 +1169,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nam"
   },
   {
     "roomId": "ROOM-C304",
@@ -1141,7 +1192,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 4
+    "availableSlots": 4,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-C305",
@@ -1163,7 +1215,8 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 6
+    "availableSlots": 6,
+    "gender": "Nữ"
   },
   {
     "roomId": "ROOM-C306",
@@ -1185,6 +1238,7 @@
       "Tủ đồ",
       "Cửa sổ"
     ],
-    "availableSlots": 2
+    "availableSlots": 2,
+    "gender": "Nữ"
   }
 ]

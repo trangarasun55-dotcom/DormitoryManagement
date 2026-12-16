@@ -1,14 +1,18 @@
 {
   "script": "tests/backend/catalog-integrity.ps1",
-  "timestampUtc": "2026-12-11T12:09:35.4733572Z",
+  "timestampUtc": "2026-12-16T20:37:57.8205388Z",
   "storage": "static MySQL seed/catalog validation",
   "runCompleted": true,
-  "passed": 98,
-  "total": 98,
+  "passed": 106,
+  "total": 106,
   "failure": null,
   "tests": [
     {
       "name": "Catalog contains exactly 200 synthetic students",
+      "passed": true
+    },
+    {
+      "name": "Catalog keeps exactly 100 male and 100 female students",
       "passed": true
     },
     {
@@ -64,6 +68,10 @@
       "passed": true
     },
     {
+      "name": "Room areas are split evenly between male and female students",
+      "passed": true
+    },
+    {
       "name": "Room IDs are unique",
       "passed": true
     },
@@ -92,11 +100,19 @@
       "passed": true
     },
     {
+      "name": "BLD-A rooms match its exclusive gender area",
+      "passed": true
+    },
+    {
       "name": "BLD-A has three floors with six rooms each",
       "passed": true
     },
     {
       "name": "BLD-B has exactly 18 rooms",
+      "passed": true
+    },
+    {
+      "name": "BLD-B rooms match its exclusive gender area",
       "passed": true
     },
     {
@@ -108,7 +124,15 @@
       "passed": true
     },
     {
+      "name": "BLD-C separates nine rooms for each gender",
+      "passed": true
+    },
+    {
       "name": "BLD-C has three floors with six rooms each",
+      "passed": true
+    },
+    {
+      "name": "Buildings A and B are gender-exclusive while C allows both genders with room separation",
       "passed": true
     },
     {
@@ -128,6 +152,10 @@
       "passed": true
     },
     {
+      "name": "Every seeded reservation uses a room area matching its student gender",
+      "passed": true
+    },
+    {
       "name": "Initial residence data has 12 allocated registrations",
       "passed": true
     },
@@ -137,6 +165,10 @@
     },
     {
       "name": "Registrations reference seeded students and rooms",
+      "passed": true
+    },
+    {
+      "name": "Every allocated sample registration uses a room area matching its student gender",
       "passed": true
     },
     {
@@ -376,7 +408,7 @@
       "passed": true
     },
     {
-      "name": "Exactly three seeded rooms are full",
+      "name": "The 12 seeded residents are assigned to six gender-specific rooms",
       "passed": true
     },
     {
