@@ -1,6 +1,6 @@
 {
   "script": "tests/backend/catalog-integrity.ps1",
-  "timestampUtc": "2026-12-16T20:37:57.8205388Z",
+  "timestampUtc": "2026-12-17T12:43:36.8113445Z",
   "storage": "static MySQL seed/catalog validation",
   "runCompleted": true,
   "passed": 106,
@@ -68,7 +68,7 @@
       "passed": true
     },
     {
-      "name": "Room areas are split evenly between male and female students",
+      "name": "Room areas include 18 male rooms and 36 female rooms",
       "passed": true
     },
     {
@@ -124,7 +124,7 @@
       "passed": true
     },
     {
-      "name": "BLD-C separates nine rooms for each gender",
+      "name": "BLD-C rooms match its exclusive gender area",
       "passed": true
     },
     {
@@ -132,7 +132,7 @@
       "passed": true
     },
     {
-      "name": "Buildings A and B are gender-exclusive while C allows both genders with room separation",
+      "name": "Building C is exclusively for women",
       "passed": true
     },
     {

@@ -116,12 +116,12 @@ try {
         Assert-Status (Invoke-Api GET $endpoint $studentHeaders $null) 403 "student cannot list operational data $endpoint"
         Assert-Status (Invoke-Api GET $endpoint $adminHeaders $null) 200 "administrator can list operational data $endpoint"
     }
-    foreach($area in @(@{room='A101';gender='Nam'},@{room='A102';gender='Nam'},@{room='A201';gender='Nam'},@{room='A202';gender='Nam'},@{room='B101';gender='Nữ'},@{room='B102';gender='Nữ'},@{room='B201';gender='Nữ'},@{room='B202';gender='Nữ'},@{room='C201';gender='Nam'},@{room='C204';gender='Nữ'})) {
+    foreach($area in @(@{room='A101';gender='Nam'},@{room='A102';gender='Nam'},@{room='A201';gender='Nam'},@{room='A202';gender='Nam'},@{room='B101';gender='Nữ'},@{room='B102';gender='Nữ'},@{room='B201';gender='Nữ'},@{room='B202';gender='Nữ'},@{room='C201';gender='Nữ'},@{room='C204';gender='Nữ'})) {
         $room=Invoke-Api GET "http://localhost:5102/api/rooms/ROOM-$($area.room)" @{} $null
         Assert-Invariant ($room.Status -eq 200 -and $room.Body.gender -eq $area.gender) "room $($area.room) is assigned to its designated gender area"
     }
     $buildingAreas=Invoke-Api GET 'http://localhost:5102/api/buildings' @{} $null
-    Assert-Invariant ($buildingAreas.Status -eq 200 -and ($buildingAreas.Body | Where-Object buildingId -eq 'BLD-A').gender -eq 'Nam' -and ($buildingAreas.Body | Where-Object buildingId -eq 'BLD-B').gender -eq 'Nữ' -and ($buildingAreas.Body | Where-Object buildingId -eq 'BLD-C').gender -eq 'Tất cả') 'building areas restrict A to men, B to women and permit both in C'
+    Assert-Invariant ($buildingAreas.Status -eq 200 -and ($buildingAreas.Body | Where-Object buildingId -eq 'BLD-A').gender -eq 'Nam' -and ($buildingAreas.Body | Where-Object buildingId -eq 'BLD-B').gender -eq 'Nữ' -and ($buildingAreas.Body | Where-Object buildingId -eq 'BLD-C').gender -eq 'Nữ') 'building areas restrict A to men and B and C to women'
     $initialResidences=Invoke-Api GET 'http://localhost:5102/api/reservations' $adminHeaders $null
     Assert-Invariant (@($initialResidences.Body | Where-Object status -eq 'CONFIRMED').Count -eq 12) 'MySQL-backed initial occupancy contains 12 confirmed reservations in the real API'
 

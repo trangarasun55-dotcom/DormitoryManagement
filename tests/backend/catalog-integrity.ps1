@@ -37,7 +37,7 @@ try {
     Assert-That (@($buildings.imageUrl | Select-Object -Unique).Count -eq 3) 'Each building uses a distinct cover image'
     Assert-That (@($buildings | Where-Object { $relative=$_.imageUrl.TrimStart('/').Replace('/',[IO.Path]::DirectorySeparatorChar); -not (Test-Path (Join-Path $root (Join-Path 'web' $relative))) }).Count -eq 0) 'All building image paths exist in the web assets'
     Assert-That ($rooms.Count -eq 54) 'Catalog contains 54 rooms'
-    Assert-That (@($rooms | Where-Object gender -eq 'Nam').Count -eq 27 -and @($rooms | Where-Object gender -eq 'Nữ').Count -eq 27) 'Room areas are split evenly between male and female students'
+    Assert-That (@($rooms | Where-Object gender -eq 'Nam').Count -eq 18 -and @($rooms | Where-Object gender -eq 'Nữ').Count -eq 36) 'Room areas include 18 male rooms and 36 female rooms'
     Assert-That (@($rooms.roomId | Select-Object -Unique).Count -eq 54) 'Room IDs are unique'
     Assert-That (@($rooms.roomCode | Select-Object -Unique).Count -eq 54) 'Room codes are unique'
     Assert-That (@($rooms.imageUrl | Select-Object -Unique).Count -eq 54) 'Every room points to a distinct illustration'
@@ -50,12 +50,12 @@ try {
         if ($building.gender -in @('Nam','Nữ')) {
             Assert-That (@($buildingRooms | Where-Object gender -ne $building.gender).Count -eq 0) "$($building.BuildingId) rooms match its exclusive gender area"
         } else {
-            Assert-That ($building.gender -eq 'Tất cả' -and @($buildingRooms | Where-Object gender -eq 'Nam').Count -eq 9 -and @($buildingRooms | Where-Object gender -eq 'Nữ').Count -eq 9) "$($building.BuildingId) separates nine rooms for each gender"
+            Assert-That ($false) "$($building.BuildingId) must not be a shared gender area"
         }
         $floorGroups = @($buildingRooms | Group-Object floorNumber)
         Assert-That ($floorGroups.Count -eq 3 -and @($floorGroups | Where-Object Count -ne 6).Count -eq 0) "$($building.buildingId) has three floors with six rooms each"
     }
-    Assert-That (($buildings | Where-Object buildingId -eq 'BLD-A').gender -eq 'Nam' -and ($buildings | Where-Object buildingId -eq 'BLD-B').gender -eq 'Nữ' -and ($buildings | Where-Object buildingId -eq 'BLD-C').gender -eq 'Tất cả') 'Buildings A and B are gender-exclusive while C allows both genders with room separation'
+    Assert-That (($buildings | Where-Object buildingId -eq 'BLD-A').gender -eq 'Nam' -and ($buildings | Where-Object buildingId -eq 'BLD-B').gender -eq 'Nữ' -and ($buildings | Where-Object buildingId -eq 'BLD-C').gender -eq 'Nữ') 'Building C is exclusively for women'
 
     Assert-That ($reservations.Count -eq 12) 'Initial residence data has 12 reservations'
     Assert-That (@($reservations | Where-Object status -ne 'CONFIRMED').Count -eq 0) 'Initial reservations are confirmed'

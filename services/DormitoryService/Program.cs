@@ -84,14 +84,14 @@ foreach (var seed in seededBuildings)
     if (index < 0) { buildings.Add(seed); catalogChanged = true; continue; }
     var old = buildings[index];
     if (string.IsNullOrWhiteSpace(old.ImageUrl) || string.IsNullOrWhiteSpace(old.Description) || old.FloorCount is null
-        || string.IsNullOrWhiteSpace(old.Gender))
+        || string.IsNullOrWhiteSpace(old.Gender) || !old.Gender.Equals(seed.Gender, StringComparison.Ordinal))
     {
         buildings[index] = old with
         {
             ImageUrl = string.IsNullOrWhiteSpace(old.ImageUrl) ? seed.ImageUrl : old.ImageUrl,
             Description = string.IsNullOrWhiteSpace(old.Description) ? seed.Description : old.Description,
             FloorCount = old.FloorCount ?? seed.FloorCount,
-            Gender = string.IsNullOrWhiteSpace(old.Gender) ? seed.Gender : old.Gender
+            Gender = string.IsNullOrWhiteSpace(seed.Gender) ? old.Gender : seed.Gender
         };
         catalogChanged = true;
     }
